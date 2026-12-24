@@ -1,0 +1,153 @@
+# 拾光小站 · VuePress 2 个人博客
+
+基于 **VuePress 2** + **vuepress-theme-hope v2** 的个人博客。
+写 Markdown 就能发文，文章归档、分类、标签、时间轴、搜索、RSS 友好元数据都由主题自动生成。
+
+## 快速开始
+
+```bash
+npm install     # 首次安装依赖
+npm run dev     # 本地预览 http://localhost:8080
+npm run build   # 构建到 src/.vuepress/dist
+npm run clean   # 清理缓存与临时文件
+```
+
+需要 Node.js 20+（本项目在 Node 22 上验证通过）。
+
+## 目录结构
+
+```text
+Blog
+├─ package.json                # 命令与依赖
+├─ src
+│  ├─ README.md                # 博客首页（layout: Blog）
+│  ├─ about/README.md          # 关于页 → /about/
+│  ├─ posts/                   # 所有文章都在这里
+│  └─ .vuepress
+│     ├─ config.ts             # 站点 + 主题配置（主要改这里）
+│     ├─ navbar.ts             # 导航栏
+│     ├─ sidebar.ts            # 侧边栏（默认 false）
+│     ├─ styles/index.scss     # 自定义样式
+│     └─ public/               # logo.svg / avatar.svg 等静态资源
+└─ .github/workflows/deploy.yml # 推送到 GitHub Pages
+```
+
+## 换成你自己的信息
+
+| 改什么 | 文件 |
+| --- | --- |
+| 站名、描述、部署域名 `HOSTNAME`、作者、页脚 | `src/.vuepress/config.ts` |
+| 博主名、头像、简介、社交链接 | `src/.vuepress/config.ts` 的 `blog` 字段 |
+| 导航菜单 | `src/.vuepress/navbar.ts` |
+| 首页文案与入口卡片 | `src/README.md` |
+| 关于页 | `src/about/README.md` |
+| 图标 | 替换 `src/.vuepress/public/logo.svg`、`avatar.svg` |
+
+## 写一篇新文章
+
+在 `src/posts/` 下新建 `my-post.md`：
+
+```yaml
+---
+title: 文章标题
+date: 2024-12-24
+category: 技术          # 支持单个字符串或字符串数组
+tag:
+  - VuePress
+sticky: true            # 置顶，也可写数字控制顺序
+star: true              # 加入 /star/ 星标列表
+excerpt: 列表页展示的摘要，不写会自动截取正文。
+---
+```
+
+配置里已把博客收录范围限定在 `posts/`，其他页面（首页、关于页）不会进入文章列表：
+
+```ts
+plugins: {
+  blog: {
+    filter: (page) => Boolean(page.filePathRelative?.startsWith("posts/")),
+  },
+}
+```
+
+## 可选功能
+
+### 评论
+
+把 `config.ts` 里的 `comment: false` 换成对应服务（需要先申请站点 ID）：
+
+```ts
+// Giscus（基于 GitHub Discussions）
+comment: {
+  provider: "Giscus",
+  repo: "your-name/your-repo",
+  repoId: "R_xxx",
+  category: "Announcements",
+  categoryId: "DIC_xxx",
+},
+
+// 或 Waline
+comment: {
+  provider: "Waline",
+  serverURL: "https://your-waline.vercel.app",
+},
+```
+
+### 侧边栏
+
+想让文章页左侧出现目录，把 `src/.vuepress/sidebar.ts` 改成：
+
+```ts
+export const sidebar: SidebarOptions = {
+  "/posts/": "structure",
+};
+```
+
+### 搜索
+
+已启用 `@vuepress/plugin-slimsearch`（导航栏放大镜或 `Ctrl + K`）。
+
+## 部署
+
+### GitHub Pages（已附 workflow）
+
+1. 仓库 **Settings → Pages → Build and deployment** 选择 **GitHub Actions**；
+2. 把默认分支名改成与 `.github/workflows/deploy.yml` 中一致（当前是 `main`）；
+3. 直接 push，构建产物 `src/.vuepress/dist` 会被发布。
+
+如果部署地址是 `https://<user>.github.io/<repo>/`，需要在 `src/.vuepress/config.ts` 里补上基础路径：
+
+```ts
+export default defineUserConfig({
+  base: "/<repo>/",
+  // ...
+});
+```
+
+绑定自定义域名时把 `HOSTNAME` 改成真实域名，`base` 保持 `/`。
+
+### 其他静态托管
+
+`npm run build` 后把 `src/.vuepress/dist` 整个目录上传到 Vercel / Netlify / 对象存储 / Nginx 即可。
+
+## 实现说明（踩过的坑）
+
+1. **搜索插件在构建期报 `ERR_UNKNOWN_FILE_EXTENSION: ".css"`**
+   `@vuepress/search-helper` 里有 CSS 引用，SSR 时被外部化后 Node 无法加载。
+   已在 `config.ts` 里通过 `viteBundler({ viteOptions: { ssr: { noExternal: ["@vuepress/search-helper"] } } })` 解决。
+
+2. **多出来的 `/posts/` 页面**
+   theme-hope 的「自动目录」插件会为每个目录生成 Catalog 页。博客已有 `/article/` 归档，
+   因此显式设置 `plugins.catalog: false`。
+
+3. **关于页路由**
+   `src/about.md` 会生成 `/about.html`，而导航链接是 `/about/`。
+   改成 `src/about/README.md` 后才得到 `/about/`。
+
+## 版本
+
+- vuepress `2.0.0-rc.32`
+- vuepress-theme-hope `2.0.0-rc.111`
+- @vuepress/plugin-slimsearch `2.0.0-rc.139`
+
+升级主题前先看 [theme-hope v2 文档](https://theme-hope.vuejs.press/v2/zh/)，v2 与 v1 的配置结构差异较大。

@@ -1,0 +1,18 @@
+// 全站自定义样式。
+// 这里只使用原生元素选择器与自定义 CSS 变量，主题升级时不会失效。
+:root {
+  --blog-radius: 10px;
+  --blog-code-radius: 8px;
+}
+
+img {
+  border-radius: var(--blog-radius);
+}
+
+div[class*="language-"] {
+  border-radius: var(--blog-code-radius);
+}
+
+blockquote {
+  border-radius: var(--blog-radius);
+}
