@@ -1,4 +1,4 @@
-# 拾光小站 · VuePress 2 个人博客
+# 书不尽言 · VuePress 2 个人博客
 
 基于 **VuePress 2** + **vuepress-theme-hope v2** 的个人博客。
 写 Markdown 就能发文，文章归档、分类、标签、时间轴、搜索、RSS 友好元数据都由主题自动生成。

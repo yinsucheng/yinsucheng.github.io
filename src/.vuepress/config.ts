@@ -6,11 +6,11 @@ import { navbar } from "./navbar.js";
 import { sidebar } from "./sidebar.js";
 
 /** 部署域名：绑定自定义域名或上线后请改成真实地址，SEO / sitemap 会用到 */
-const HOSTNAME = "https://blog.example.com";
+const HOSTNAME = "https://yinsucheng.github.io/";
 
 export default defineUserConfig({
   lang: "zh-CN",
-  title: "拾光小站",
+  title: "书不尽言",
   description: "记录代码、思考与生活",
   head: [["link", { rel: "icon", href: "/logo.svg" }]],
 
@@ -29,7 +29,7 @@ export default defineUserConfig({
 
     // 站点作者信息，会显示在文章页信息栏与 SEO 元数据里
     author: {
-      name: "小拾",
+      name: "书言",
       url: HOSTNAME,
     },
 
@@ -39,14 +39,14 @@ export default defineUserConfig({
 
     // 博主信息：显示在首页与文章列表的作者卡片
     blog: {
-      name: "小拾",
+      name: "书言",
       avatar: "/avatar.svg",
       description: "前端开发者，喜欢把复杂的问题写简单。",
       intro: "/about/",
       medias: {
-        GitHub: "https://github.com/your-name",
-        Gitee: "https://gitee.com/your-name",
-        Email: "mailto:hello@example.com",
+        GitHub: "https://github.com/yinsucheng",
+        Gitee: "https://gitee.com/yinsucheng",
+        Email: "mailto:yinsucheng@qq.com",
       },
     },
 

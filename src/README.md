@@ -2,8 +2,8 @@
 home: true
 layout: Blog
 icon: home
-title: 拾光小站
-heroText: 拾光小站
+title: 书不尽言
+heroText: 书不尽言
 heroImage: /logo.svg
 heroImageStyle:
   width: 200px
