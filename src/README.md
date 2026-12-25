@@ -23,16 +23,26 @@ projects:
     link: /article/
     icon: book
     background: "#5a7a5a"
+  - name: 原子笔记
+    desc: 短小精悍的知识片段
+    link: /category/原子笔记/
+    icon: note
+    background: "#5a5a7a"
+  - name: 随想
+    desc: 零星的想法和观察
+    link: /category/随想/
+    icon: write
+    background: "#7a5a3a"
   - name: 主题分类
     desc: 按主题查找感兴趣的内容
     link: /category/
     icon: category
-    background: "#7a5a3a"
+    background: "#3a5a7a"
   - name: 标签索引
     desc: 用标签快速定位
     link: /tag/
     icon: tag
-    background: "#3a5a7a"
+    background: "#2fb98f"
   - name: 关于我
     desc: 认识一下这个站点的主人
     link: /about/
