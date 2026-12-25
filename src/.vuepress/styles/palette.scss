@@ -1,0 +1,78 @@
+// ============================================
+// 水墨画风格 - 调色板
+// 覆盖 vuepress-theme-hope 默认颜色变量
+// 注意：去掉 !default 以强制覆盖主题默认值
+// ============================================
+
+// ---------- 背景（宣纸 / 砚台） ----------
+$vp-c-bg: (
+  light: #f5f0e8,   // 宣纸色
+  dark: #18181c,     // 砚台深色
+);
+$vp-c-bg-alt: (
+  light: #efe8dc,    // 旧宣纸
+  dark: #141416,     // 更深砚台
+);
+$vp-c-bg-elv: (
+  light: #faf6ef,    // 新宣纸（卡片、弹出层）
+  dark: #202226,     // 浮层底色
+);
+
+// ---------- 文字（墨色五品） ----------
+$vp-c-text: (
+  light: #1e1e1e,     // 焦墨
+  dark: #d4d0c8,      // 淡墨（暗色下）
+);
+$vp-c-text-mute: (
+  light: #5a5a5a,     // 重墨
+  dark: #88827a,      // 暗色浅灰
+);
+$vp-c-text-subtle: (
+  light: #8a8a8a,     // 淡墨
+  dark: #5e5a54,      // 暗色更灰
+);
+
+// ---------- 边框（水墨渲染边缘） ----------
+$vp-c-border: (
+  light: #c8c0b4,     // 清墨
+  dark: #3a3a3e,
+);
+$vp-c-border-hard: (
+  light: #b0a89c,     // 稍深
+  dark: #4a4a4e,
+);
+$vp-c-divider: (
+  light: #e0d8cc,
+  dark: #2e2e32,
+);
+
+// ---------- 阴影（墨晕效果） ----------
+$vp-c-shadow: (
+  light: rgba(30, 30, 30, 0.12),
+  dark: rgba(0, 0, 0, 0.35),
+);
+
+// ---------- 控件背景 ----------
+$vp-c-control: (
+  light: rgba(30, 30, 30, 0.06),
+  dark: rgba(212, 208, 200, 0.06),
+);
+$vp-c-control-hover: (
+  light: rgba(30, 30, 30, 0.12),
+  dark: rgba(212, 208, 200, 0.10),
+);
+
+// ---------- 主题色（墨绿） ----------
+$theme-color: #5a7a5a;
+
+// 颜色选择盘保持主题默认（插件会把 $colors 当作单一颜色校验，自定义会告警）
+
+// ---------- 代码块 ----------
+$code-color: (
+  light: #3a3a3a,
+  dark: #c8c0b8,
+);
+$code-bg-color: (
+  light: #e8e2d6,
+  dark: #1e1e22,
+);

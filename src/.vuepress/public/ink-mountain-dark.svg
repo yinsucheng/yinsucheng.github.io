@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" preserveAspectRatio="xMidYMax slice" role="img" aria-label="水墨远山（夜）">
+  <defs>
+    <!-- 远山 -->
+    <linearGradient id="dInk3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6a6a70" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#4a4a50" stop-opacity="0.06"/>
+    </linearGradient>
+    <!-- 中景 -->
+    <linearGradient id="dInk2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8a8a90" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#5a5a60" stop-opacity="0.08"/>
+    </linearGradient>
+    <!-- 近景 -->
+    <linearGradient id="dInk1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b0b0b8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#6a6a72" stop-opacity="0.10"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 砚台底色 -->
+  <rect width="1600" height="900" fill="#18181c"/>
+
+  <!-- 淡月 -->
+  <circle cx="1290" cy="200" r="72" fill="#d8d0c0" opacity="0.10"/>
+  <circle cx="1290" cy="200" r="46" fill="#e8e0ce" opacity="0.12"/>
+
+  <!-- 远山 -->
+  <path d="M0 470
+           Q90 350 170 390 Q230 300 300 350 Q370 270 440 330 Q510 300 560 360
+           Q640 260 720 340 Q790 280 860 350 Q930 300 1010 360
+           Q1090 280 1170 350 Q1250 310 1330 370 Q1420 300 1500 360 Q1560 340 1600 365
+           L1600 900 L0 900Z"
+        fill="url(#dInk3)"/>
+
+  <!-- 雾带 -->
+  <path d="M0 520 Q200 495 400 512 Q600 528 800 508 Q1000 490 1200 510 Q1400 528 1600 506 L1600 545 Q1400 566 1200 548 Q1000 530 800 550 Q600 568 400 550 Q200 534 0 560Z"
+        fill="#18181c" opacity="0.75"/>
+
+  <!-- 中景山 -->
+  <path d="M0 590
+           Q80 500 150 530 Q210 450 280 500 Q340 430 410 490 Q470 460 520 510
+           Q600 420 690 500 Q760 450 830 505 Q900 460 980 520
+           Q1060 440 1150 505 Q1230 470 1310 520 Q1400 450 1480 515 Q1550 490 1600 520
+           L1600 900 L0 900Z"
+        fill="url(#dInk2)"/>
+
+  <!-- 水岸雾 -->
+  <ellipse cx="800" cy="700" rx="900" ry="60" fill="#18181c" opacity="0.6"/>
+
+  <!-- 近景山 -->
+  <path d="M0 700
+           Q60 628 130 660 Q190 596 260 640 Q320 600 380 648 Q450 590 520 645
+           Q590 610 660 655 Q730 600 810 650 Q880 615 950 658
+           Q1030 605 1110 652 Q1190 618 1270 655 Q1350 610 1430 655 Q1520 620 1600 645
+           L1600 900 L0 900Z"
+        fill="url(#dInk1)"/>
+
+  <!-- 水面淡纹 -->
+  <g stroke="#b0b0b8" stroke-opacity="0.14" stroke-width="1.4" fill="none">
+    <path d="M420 800 q40 -8 80 0 q40 8 80 0"/>
+    <path d="M980 830 q45 -9 90 0 q45 9 90 0"/>
+    <path d="M660 860 q50 -8 100 0 q50 8 100 0"/>
+  </g>
+</svg>

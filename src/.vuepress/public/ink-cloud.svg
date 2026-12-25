@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 60" width="120" height="60" role="img" aria-label="水墨云纹">
+  <defs>
+    <linearGradient id="cloudGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5a5a5a" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#8a8a8a" stop-opacity="0.08"/>
+    </linearGradient>
+  </defs>
+  <!-- 传统卷云纹 -->
+  <path d="M10 35 Q15 20 30 22 Q40 12 55 18 Q65 8 80 15 Q90 10 100 18 Q110 15 115 25 L115 40 Q105 35 90 38 Q75 32 60 36 Q45 30 30 34 Q20 30 10 35Z"
+        fill="url(#cloudGrad)" stroke="#8a8a8a" stroke-width="0.8" stroke-opacity="0.3"/>
+  <!-- 第二层云纹 - 螺旋卷云 -->
+  <path d="M25 30 C30 20, 45 22, 50 28 C55 34, 48 40, 40 38 C32 36, 30 30, 35 28 C40 26, 44 30, 42 33"
+        fill="none" stroke="#7a7a7a" stroke-width="1.2" stroke-opacity="0.25"/>
+  <path d="M65 28 C70 18, 85 20, 90 26 C95 32, 88 38, 80 36 C72 34, 70 28, 75 26 C80 24, 84 28, 82 31"
+        fill="none" stroke="#7a7a7a" stroke-width="1" stroke-opacity="0.2"/>
+</svg>

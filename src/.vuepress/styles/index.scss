@@ -1,18 +1,460 @@
-// 全站自定义样式。
-// 这里只使用原生元素选择器与自定义 CSS 变量，主题升级时不会失效。
+// ============================================
+// 水墨画风格 - 全局自定义样式
+// ============================================
+
+// ---------- CSS 变量覆盖 ----------
 :root {
-  --blog-radius: 10px;
-  --blog-code-radius: 8px;
+  --ink-black: #1a1a1a;
+  --ink-dark: #2c2c2c;
+  --ink-mid: #4a4a4a;
+  --ink-light: #7a7a7a;
+  --ink-faint: #b8b8b8;
+  --seal-red: #c23a2b;
+
+  --paper: #f5f0e8;
+  --paper-alt: #efe8dc;
+  --paper-light: #faf6ef;
+
+  --blog-radius: 6px;
+  --blog-code-radius: 4px;
+  --blog-brush-radius: 12px;
 }
+
+[data-theme="dark"] {
+  --paper: #18181c;
+  --paper-alt: #141416;
+  --paper-light: #202226;
+}
+
+// ============================================
+// 字体
+// ============================================
+
+body {
+  font-family: '"Noto Serif SC", "STSong", "SimSun", "Songti SC", ui-serif, serif';
+}
+
+// ============================================
+// 导航栏 - 宣纸半透明质感
+// ============================================
+
+.vp-navbar {
+  background: var(--navbar-c-bg);
+  // 去除毛玻璃，改为宣纸半透明
+  backdrop-filter: none !important;
+  border-bottom: 1px solid var(--vp-c-divider);
+}
+
+.vp-navbar-brand {
+  font-family: '"Noto Serif SC", "STKaiti", "KaiTi", serif';
+}
+
+// ============================================
+// 首页 Hero 区域 - 水墨背景
+// ============================================
+
+.vp-blog-hero {
+  position: relative;
+  overflow: hidden;
+
+  // 浅色宣纸背景图 + 浅色文字会看不见，统一改为墨色文字
+  color: var(--ink-dark);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    // 水墨晕染渐变
+    background:
+      radial-gradient(ellipse 120% 60% at 30% 80%, rgba(90, 122, 90, 0.10) 0%, transparent 60%),
+      radial-gradient(ellipse 100% 50% at 70% 60%, rgba(90, 122, 90, 0.07) 0%, transparent 55%);
+    pointer-events: none;
+  }
+
+  // 暗色主题下文字回到浅色
+  [data-theme="dark"] & {
+    color: #e8e4dc;
+  }
+
+  .vp-blog-mask {
+    // 背景图不要过度放大
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+
+    // 底部溶入页面背景，形成「山没入云雾」的过渡
+    &::after {
+      background: linear-gradient(
+        180deg,
+        rgba(245, 240, 232, 0.1) 0%,
+        rgba(245, 240, 232, 0.35) 55%,
+        var(--vp-c-bg) 100%
+      ) !important;
+
+      [data-theme="dark"] & {
+        background: linear-gradient(
+          180deg,
+          rgba(24, 24, 28, 0.1) 0%,
+          rgba(24, 24, 28, 0.45) 55%,
+          var(--vp-c-bg) 100%
+        ) !important;
+      }
+    }
+  }
+
+  .vp-blog-hero-description {
+    color: var(--ink-mid);
+
+    [data-theme="dark"] & {
+      color: #b8b2a8;
+    }
+  }
+}
+
+// Hero 标题
+.vp-blog-hero-title {
+  font-family: '"Noto Serif SC", "STKaiti", "KaiTi", serif';
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  position: relative;
+
+  // 标题下装饰线 - 模拟毛笔横划
+  &::after {
+    content: "";
+    display: block;
+    width: 60%;
+    height: 3px;
+    margin: 0.5rem auto 0;
+    background: linear-gradient(90deg, transparent, var(--vp-c-accent) 30%, var(--vp-c-accent) 70%, transparent);
+    border-radius: 2px;
+    opacity: 0.35;
+  }
+}
+
+// ============================================
+// 首页项目卡片 - 水墨卡片
+// ============================================
+
+.vp-project-panel {
+  .vp-project-card {
+    border: 1px solid var(--vp-c-border);
+    border-radius: var(--blog-brush-radius);
+    background: var(--vp-c-bg-elv);
+    transition: box-shadow 0.4s ease, transform 0.3s ease;
+
+    &:hover {
+      // 模拟水墨晕开的效果
+      box-shadow:
+        0 4px 20px var(--vp-c-shadow),
+        0 0 0 2px rgba(194, 58, 43, 0.08);
+      transform: translateY(-2px);
+    }
+  }
+
+  .vp-project-name {
+    font-family: '"Noto Serif SC", "STKaiti", "KaiTi", serif';
+    font-weight: 600;
+  }
+}
+
+// ============================================
+// 博主信息卡片
+// ============================================
+
+.vp-blogger-info {
+  border-radius: var(--blog-brush-radius);
+  border: 1px solid var(--vp-c-border);
+  box-shadow: 0 2px 8px var(--vp-c-shadow);
+}
+
+.vp-blogger-name {
+  font-family: '"Noto Serif SC", "STKaiti", "KaiTi", serif';
+  font-weight: 600;
+}
+
+.vp-blogger-avatar {
+  border-radius: 50%;
+  box-shadow: 0 2px 12px var(--vp-c-shadow);
+  transition: transform 0.3s ease;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+// ============================================
+// 文章卡片 / 列表项
+// ============================================
+
+.vp-article-item {
+  border-radius: var(--blog-brush-radius);
+  border: 1px solid var(--vp-c-border);
+  background: var(--vp-c-bg-elv);
+  transition: box-shadow 0.4s ease;
+
+  &:hover {
+    border-color: var(--ink-faint);
+    box-shadow:
+      0 4px 16px var(--vp-c-shadow),
+      inset 0 0 0 1px rgba(90, 122, 90, 0.06);
+  }
+}
+
+.vp-article-title {
+  font-family: '"Noto Serif SC", "STKaiti", "KaiTi", serif';
+  font-weight: 600;
+}
+
+// 引用块 - 中式竖线风格
+blockquote {
+  position: relative;
+  padding: 0.5rem 1rem 0.5rem 2rem;
+  margin: 1rem 0;
+  border-left: 3px solid var(--vp-c-accent);
+  border-radius: 0 var(--blog-radius) var(--blog-radius) 0;
+  background: var(--vp-c-control);
+  font-style: italic;
+
+  // 左上引号装饰
+  &::before {
+    content: "\201C";
+    position: absolute;
+    top: -0.2rem;
+    left: 0.3rem;
+    font-size: 2.5em;
+    color: var(--vp-c-accent);
+    opacity: 0.3;
+    font-family: '"STKaiti", "KaiTi", serif';
+    line-height: 1;
+  }
+}
+
+// 分割线 - 中式装饰
+hr {
+  border: none;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--vp-c-border) 20%,
+    var(--vp-c-border) 80%,
+    transparent
+  );
+  margin: 2rem 0;
+
+  // 中点装饰
+  &::after {
+    content: "\25CA";   // ◊ 菱形
+    display: block;
+    text-align: center;
+    color: var(--ink-faint);
+    font-size: 0.8rem;
+    margin-top: -0.5rem;
+    opacity: 0.5;
+  }
+}
+
+// ============================================
+// 代码块 - 仿古籍刊刻
+// ============================================
+
+div[class*="language-"] {
+  border-radius: var(--blog-code-radius);
+  border: 1px solid var(--vp-c-border);
+  background: var(--vp-c-bg-alt);
+
+  // 代码块顶部装饰
+  &::before {
+    content: "";
+    display: block;
+    height: 2px;
+    background: linear-gradient(90deg, var(--vp-c-accent), transparent);
+    opacity: 0.3;
+  }
+}
+
+code {
+  font-family: '"STKaiti", "Fira Code", "JetBrains Mono", ui-monospace, monospace';
+}
+
+// ============================================
+// 按钮 - 水墨风格
+// ============================================
+
+.vp-action-button,
+button {
+  border-radius: var(--blog-radius);
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 2px 12px var(--vp-c-shadow);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+// 主题强调按钮
+.vp-action-button.primary {
+  background: var(--seal-red);
+  border-color: var(--seal-red);
+
+  &:hover {
+    background: color-mix(in srgb, var(--seal-red) 85%, black);
+    border-color: var(--seal-red);
+  }
+}
+
+// ============================================
+// 滚动条 - 墨绿中式风
+// ============================================
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--ink-faint);
+  border-radius: 4px;
+  transition: background 0.3s ease;
+
+  &:hover {
+    background: var(--ink-light);
+  }
+}
+
+// ============================================
+// 标签 / 分类徽章
+// ============================================
+
+.vp-tag,
+.vp-category {
+  border-radius: 3px;
+  font-family: '"Noto Serif SC", "STKaiti", "KaiTi", serif';
+  transition: background 0.3s ease;
+
+  &:hover {
+    // 模拟墨点晕色
+    background: var(--vp-c-control-hover);
+  }
+}
+
+// ============================================
+// 分页器
+// ============================================
+
+.vp-pagination {
+  .page {
+    border-radius: 4px;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+
+    &:hover {
+      border-color: var(--vp-c-border);
+      background: var(--vp-c-control-hover);
+    }
+
+    &.active {
+      background: var(--seal-red);
+      color: white;
+      border-color: var(--seal-red);
+    }
+  }
+}
+
+// ============================================
+// 回到顶部按钮
+// ============================================
+
+.vp-back-to-top-button {
+  background: var(--vp-c-bg-elv) !important;
+  border: 1px solid var(--vp-c-border) !important;
+  box-shadow: 0 2px 8px var(--vp-c-shadow) !important;
+
+  &:hover {
+    box-shadow: 0 4px 16px var(--vp-c-shadow) !important;
+  }
+}
+
+// ============================================
+// 页脚
+// ============================================
+
+.vp-footer-wrapper {
+  border-top: 1px solid var(--vp-c-divider);
+
+  .vp-footer {
+    font-family: '"Noto Serif SC", "STKaiti", "KaiTi", serif';
+  }
+}
+
+// ============================================
+// 页面过渡动画 - 墨入水
+// ============================================
+
+// 文章进入动画
+.vp-article-item {
+  animation: ink-appear 0.5s ease-out both;
+
+  @for $i from 1 through 20 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{$i * 0.06}s;
+    }
+  }
+}
+
+@keyframes ink-appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+// ============================================
+// 图片默认圆角
+// ============================================
 
 img {
   border-radius: var(--blog-radius);
 }
 
-div[class*="language-"] {
-  border-radius: var(--blog-code-radius);
+// ============================================
+// 文章页标签列表
+// ============================================
+
+.vp-tag-list {
+  .vp-tag-item {
+    border-radius: 4px;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: var(--vp-c-control-hover);
+    }
+  }
 }
 
-blockquote {
-  border-radius: var(--blog-radius);
+// ============================================
+// 时间轴页面
+// ============================================
+
+.vp-timeline {
+  .vp-timeline-item {
+    .year {
+      color: var(--seal-red);
+      font-family: '"Noto Serif SC", "STKaiti", "KaiTi", serif';
+    }
+  }
 }

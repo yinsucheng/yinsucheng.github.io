@@ -1,0 +1,17 @@
+// ============================================
+// 水墨画风格 - SCSS 配置
+// ============================================
+
+// ---------- 字体 ----------
+// 标题字体：楷体 / 宋体优先，回退系统中文
+$vp-font-heading: '"Noto Serif SC", "STKaiti", "KaiTi", "SimSun", "Songti SC", ui-serif, serif' !default;
+// 正文字体：兼顾阅读与中文字形
+$vp-font: '"Noto Serif SC", "STSong", "SimSun", "Songti SC", ui-serif, serif' !default;
+// 等宽字体（代码）
+$vp-font-mono: '"STKaiti", "KaiTi", "Fira Code", "JetBrains Mono", ui-monospace, monospace' !default;
+
+// ---------- 布局微调 ----------
+// 内容区略宽，适合阅读
+$content-width: 800px !default;
+$wide-content-width: 1000px !default;
+$home-page-width: 1200px !default;
