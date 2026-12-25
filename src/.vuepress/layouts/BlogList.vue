@@ -1,23 +1,15 @@
 <script lang="ts" setup>
 import { computed, ref } from "vue";
-import { RouteLink, resolveRoute } from "vuepress/client";
+import { resolveRoute } from "vuepress/client";
 import { useRoute } from "vue-router";
 import { Layout as ParentLayout } from "@theme-hope/layouts/base/index.js";
 import { providePageContext } from "./pageContext.js";
+import ListItem from "./ListItem.vue";
+import { kindOf, type ListItemData as BlogItem } from "./listItemUtils.js";
 // @ts-expect-error blog 插件的临时虚拟模块，SSR 与 CSR 均可用
 import { store } from "@temp/blog/store";
 
 providePageContext();
-
-interface BlogItem {
-  path: string;
-  title: string;
-  date: number;
-  excerpt: string;
-  tags: string[];
-  minutes: number;
-  sticky: boolean;
-}
 
 const ALL = "全部";
 const PAGE_SIZE = 8;
@@ -43,6 +35,8 @@ const allItems = computed<BlogItem[]>(() =>
       title: String(route.meta?.title ?? ""),
       date: Number(route.meta?.date ?? 0),
       excerpt: String(route.meta?.excerpt ?? ""),
+      kind: kindOf(route.path),
+      categories: (route.meta?.category as string[] | undefined) ?? [],
       tags: (route.meta?.tag as string[] | undefined) ?? [],
       minutes: Number(
         (route.meta?.readingTime as { minutes?: number } | undefined)?.minutes ?? 0,
@@ -87,6 +81,7 @@ const filtered = computed<BlogItem[]>(() => {
     return (
       item.title.toLowerCase().includes(keyword) ||
       item.excerpt.toLowerCase().includes(keyword) ||
+      item.categories.some((category) => category.toLowerCase().includes(keyword)) ||
       item.tags.some((tag) => tag.toLowerCase().includes(keyword))
     );
   });
@@ -102,17 +97,6 @@ const resetPaging = (): void => {
 const loadMore = (): void => {
   visibleCount.value += PAGE_SIZE;
 };
-
-const formatDate = (timestamp: number): string => {
-  if (!timestamp) return "";
-  const date = new Date(timestamp);
-  const month = `${date.getMonth() + 1}`.padStart(2, "0");
-  const day = `${date.getDate()}`.padStart(2, "0");
-  return `${date.getFullYear()}/${month}/${day}`;
-};
-
-const formatMinutes = (minutes: number): string =>
-  minutes < 1 ? "小于 1 分钟" : `约 ${Math.ceil(minutes)} 分钟`;
 </script>
 
 <template>
@@ -163,34 +147,7 @@ const formatMinutes = (minutes: number): string =>
       </div>
 
       <div class="bl-list">
-        <article v-for="item in visible" :key="item.path" class="bl-item">
-          <div class="bl-head">
-            <RouteLink :to="item.path" class="bl-title">
-              {{ item.title }}
-            </RouteLink>
-            <span
-              v-if="item.sticky"
-              class="bl-sticky"
-              title="置顶文章"
-              aria-label="置顶文章"
-            >
-              ★
-            </span>
-          </div>
-
-          <p v-if="item.excerpt" class="bl-summary">{{ item.excerpt }}</p>
-
-          <div class="bl-meta">
-            <span class="bl-date">{{ formatDate(item.date) }}</span>
-            <span class="bl-dot">·</span>
-            <span>{{ formatMinutes(item.minutes) }}</span>
-            <span class="bl-tags">
-              <span v-for="tag in item.tags" :key="tag" class="bl-tag">
-                {{ tag }}
-              </span>
-            </span>
-          </div>
-        </article>
+        <ListItem v-for="item in visible" :key="item.path" :item="item" />
       </div>
 
       <div v-if="filtered.length === 0" class="bl-empty">
@@ -213,7 +170,7 @@ const formatMinutes = (minutes: number): string =>
   // 主题全局无 border-box，显式声明避免 100% 宽度加 padding 溢出引发滚动条抖动
   box-sizing: border-box;
   width: 100%;
-  max-width: 1000px;
+  max-width: 1200px;
   margin: 0 auto;
   padding: calc(var(--navbar-height, 3.5rem) + 2.2rem) 2rem 3rem;
 
@@ -320,75 +277,6 @@ const formatMinutes = (minutes: number): string =>
   border-top: 1px solid var(--vp-c-border);
   font-size: 0.82rem;
   opacity: 0.55;
-}
-
-// 文章列表：留白分隔，hairline 收尾
-.bl-item {
-  padding: 1.5rem 0.1rem;
-  border-bottom: 1px solid var(--vp-c-border);
-}
-
-.bl-head {
-  display: flex;
-  align-items: baseline;
-  gap: 0.6rem;
-}
-
-.bl-title {
-  font-size: 1.18rem;
-  font-weight: 600;
-  line-height: 1.6;
-  color: var(--vp-c-text);
-  transition: color 0.3s ease;
-
-  &:hover {
-    color: var(--vp-c-accent);
-  }
-}
-
-.bl-sticky {
-  flex: none;
-  color: #d4a017;
-  font-size: 0.9rem;
-}
-
-.bl-summary {
-  margin: 0.5rem 0 0;
-  font-size: 0.93rem;
-  line-height: 1.9;
-  color: var(--vp-c-text);
-  opacity: 0.72;
-}
-
-.bl-meta {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  margin-top: 0.75rem;
-  font-size: 0.82rem;
-  color: var(--vp-c-text);
-  opacity: 0.55;
-}
-
-.bl-date {
-  font-variant-numeric: tabular-nums;
-}
-
-.bl-tags {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-left: 0.35rem;
-}
-
-.bl-tag {
-  padding: 0.08rem 0.6rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--vp-c-accent) 9%, transparent);
-  color: var(--vp-c-accent);
-  font-size: 0.78rem;
-  opacity: 1;
 }
 
 // 空态

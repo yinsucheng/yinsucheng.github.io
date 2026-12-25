@@ -114,48 +114,14 @@ h2 {
 }
 
 // ============================================
-// 文章列表 - 无边框无阴影，只留结构
+// 文章列表（首页 / 分类 / 星标 / 笔记 / 时间轴）
+// 主题 ArticleItem 已被 Vite alias 替换为统一 ListItem 组件
+// （见 .vuepress/config.ts + layouts/ListItem.vue），列表项与文章页 1:1，
+// 这里只负责容器节奏：去掉主题间距，由 bl-item 自身的留白与 hairline 控制
 // ============================================
 
-.vp-article-item {
-  padding: 1.25rem 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  border: none;
-  transition: none;
-
-  &:hover {
-    box-shadow: none;
-  }
-}
-
-// 文章之间用发丝线分隔
-.vp-article-wrapper + .vp-article-wrapper {
-  border-top: 1px solid var(--hairline);
-}
-
-.vp-article-title {
-  a {
-    font-weight: 500;
-    letter-spacing: 0.02em;
-  }
-
-  // 悬停下划线改为 hairline 下划线
-  &::after {
-    height: 1px;
-    background: var(--vp-c-text-mute);
-  }
-}
-
-.vp-article-excerpt {
-  color: var(--vp-c-text-mute);
-  line-height: 1.9;
-}
-
-// 移除主题默认的 sticky 图标存在感（保留但用浅灰）
-.sticky-icon {
-  color: var(--vp-c-text-subtle) !important;
+.vp-article-list {
+  gap: 0;
 }
 
 // ============================================

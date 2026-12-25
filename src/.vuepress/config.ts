@@ -23,13 +23,25 @@ export default defineUserConfig({
   bundler: viteBundler({
     viteOptions: {
       resolve: {
-        alias: {
-          // 与主题内部别名一致，供自定义布局（ThoughtLayout）引用主题客户端组件
-          "@theme-hope": path.resolve(
-            __dirname,
-            "../../node_modules/vuepress-theme-hope/dist/client",
-          ),
-        },
+        alias: [
+          // 主题原生列表项 ArticleItem 替换为统一 ListItem 组件，
+          // 使首页 / 分类 / 星标 / 笔记 / 时间轴列表与文章页 1:1 一致
+          {
+            find: /^@theme-hope\/components\/blog\/ArticleItem$/,
+            replacement: path.resolve(
+              __dirname,
+              "./layouts/ArticleItemAdapter.vue",
+            ),
+          },
+          // 与主题内部别名一致，供自定义布局引用主题客户端组件
+          {
+            find: "@theme-hope",
+            replacement: path.resolve(
+              __dirname,
+              "../../node_modules/vuepress-theme-hope/dist/client",
+            ),
+          },
+        ],
       },
       ssr: {
         // 搜索插件的客户端依赖里有 CSS 引用，需要交给 Vite 处理，
