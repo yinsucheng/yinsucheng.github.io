@@ -1,78 +1,80 @@
 // ============================================
-// 水墨画风格 - 调色板
-// 覆盖 vuepress-theme-hope 默认颜色变量
-// 注意：去掉 !default 以强制覆盖主题默认值
+// 极简清冷文艺风 - 调色板
+// 纯白 + 浅灰 + 一点点墨蓝
 // ============================================
 
-// ---------- 背景（宣纸 / 砚台） ----------
+// ---------- 背景（纯白 / 极浅冷灰） ----------
 $vp-c-bg: (
-  light: #f5f0e8,   // 宣纸色
-  dark: #18181c,     // 砚台深色
+  light: #ffffff,
+  dark: #101214,      // 冷调深色
 );
 $vp-c-bg-alt: (
-  light: #efe8dc,    // 旧宣纸
-  dark: #141416,     // 更深砚台
+  light: #f7f8fa,     // 极浅灰（代码块等）
+  dark: #0c0e10,
 );
 $vp-c-bg-elv: (
-  light: #faf6ef,    // 新宣纸（卡片、弹出层）
-  dark: #202226,     // 浮层底色
+  light: #ffffff,
+  dark: #15181b,
 );
 
-// ---------- 文字（墨色五品） ----------
+// ---------- 文字（深灰，不用纯黑，克制） ----------
 $vp-c-text: (
-  light: #1e1e1e,     // 焦墨
-  dark: #d4d0c8,      // 淡墨（暗色下）
+  light: #23262b,
+  dark: #d8dbe0,
 );
 $vp-c-text-mute: (
-  light: #5a5a5a,     // 重墨
-  dark: #88827a,      // 暗色浅灰
+  light: #6b7078,
+  dark: #9aa0a8,
 );
 $vp-c-text-subtle: (
-  light: #8a8a8a,     // 淡墨
-  dark: #5e5a54,      // 暗色更灰
+  light: #9aa0a8,
+  dark: #6b7078,
 );
 
-// ---------- 边框（水墨渲染边缘） ----------
+// ---------- 边框（hairline 发丝线） ----------
 $vp-c-border: (
-  light: #c8c0b4,     // 清墨
-  dark: #3a3a3e,
+  light: #e6e8eb,
+  dark: #2a2e33,
 );
 $vp-c-border-hard: (
-  light: #b0a89c,     // 稍深
-  dark: #4a4a4e,
+  light: #d5d8dd,
+  dark: #3a3f45,
 );
 $vp-c-divider: (
-  light: #e0d8cc,
-  dark: #2e2e32,
+  light: #eef0f2,
+  dark: #22262b,
 );
 
-// ---------- 阴影（墨晕效果） ----------
+// ---------- 阴影（几乎不可见） ----------
 $vp-c-shadow: (
-  light: rgba(30, 30, 30, 0.12),
-  dark: rgba(0, 0, 0, 0.35),
+  light: rgba(31, 35, 40, 0.04),
+  dark: rgba(0, 0, 0, 0.3),
 );
 
-// ---------- 控件背景 ----------
+// ---------- 控件 ----------
 $vp-c-control: (
-  light: rgba(30, 30, 30, 0.06),
-  dark: rgba(212, 208, 200, 0.06),
+  light: rgba(31, 35, 40, 0.04),
+  dark: rgba(216, 219, 224, 0.05),
 );
 $vp-c-control-hover: (
-  light: rgba(30, 30, 30, 0.12),
-  dark: rgba(212, 208, 200, 0.10),
+  light: rgba(31, 35, 40, 0.08),
+  dark: rgba(216, 219, 224, 0.09),
 );
 
-// ---------- 主题色（墨绿） ----------
-$theme-color: #5a7a5a;
+// ---------- 主题色：墨蓝（只点缀使用） ----------
+$theme-color: #33547a;
 
-// 颜色选择盘保持主题默认（插件会把 $colors 当作单一颜色校验，自定义会告警）
+// ---------- 布局（窄阅读栏 + 大量留白） ----------
+$content-width: 740px;
+$wide-content-width: 940px;
+$home-page-width: 1060px;
 
-// ---------- 代码块 ----------
+// ---------- 代码块（浅灰底） ----------
 $code-color: (
-  light: #3a3a3a,
-  dark: #c8c0b8,
+  light: #3a3f45,
+  dark: #c9ced5,
 );
 $code-bg-color: (
-  light: #e8e2d6,
-  dark: #1e1e22,
+  light: #f7f8fa,
+  dark: #14171a,
 );

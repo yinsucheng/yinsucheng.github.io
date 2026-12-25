@@ -1,17 +1,9 @@
 // ============================================
-// 水墨画风格 - SCSS 配置
+// 极简清冷文艺风 - SCSS 配置
+// 此文件覆盖主题 config 模板变量（影响 SCSS 推导，
+// 不是 CSS 变量注入）。注意：主题模板先加载，
+// 所以这里必须去掉 !default 才能覆盖。
 // ============================================
 
-// ---------- 字体 ----------
-// 标题字体：楷体 / 宋体优先，回退系统中文
-$vp-font-heading: '"Noto Serif SC", "STKaiti", "KaiTi", "SimSun", "Songti SC", ui-serif, serif' !default;
-// 正文字体：兼顾阅读与中文字形
-$vp-font: '"Noto Serif SC", "STSong", "SimSun", "Songti SC", ui-serif, serif' !default;
-// 等宽字体（代码）
-$vp-font-mono: '"STKaiti", "KaiTi", "Fira Code", "JetBrains Mono", ui-monospace, monospace' !default;
-
-// ---------- 布局微调 ----------
-// 内容区略宽，适合阅读
-$content-width: 800px !default;
-$wide-content-width: 1000px !default;
-$home-page-width: 1200px !default;
+// ---------- 主题色：墨蓝（--vp-c-accent 由它推导） ----------
+$theme-color: #33547a;

@@ -1,12 +1,10 @@
 ---
 title: 理解 JavaScript 的闭包就是理解作用域链
 date: 2025-12-28
-category: 原子笔记
 tag:
   - JavaScript
   - 闭包
 excerpt: 闭包不是"返回函数的函数"，而是"一个函数带着它被创建时的作用域链"。
-sticky: false
 ---
 
 ## 一句话

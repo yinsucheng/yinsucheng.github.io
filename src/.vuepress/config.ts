@@ -1,9 +1,12 @@
 import { viteBundler } from "@vuepress/bundler-vite";
 import { defineUserConfig } from "vuepress";
+import { getDirname, path } from "vuepress/utils";
 import { hopeTheme } from "vuepress-theme-hope";
 
 import { navbar } from "./navbar.js";
 import { sidebar } from "./sidebar.js";
+
+const __dirname = getDirname(import.meta.url);
 
 /** 部署域名：绑定自定义域名或上线后请改成真实地址，SEO / sitemap 会用到 */
 const HOSTNAME = "https://yinsucheng.github.io/";
@@ -14,8 +17,20 @@ export default defineUserConfig({
   description: "记录代码、思考与生活",
   head: [["link", { rel: "icon", href: "/logo.svg" }]],
 
+  // 注册自定义布局（随想页 ThoughtLayout）
+  clientConfigFile: path.resolve(__dirname, "./client.ts"),
+
   bundler: viteBundler({
     viteOptions: {
+      resolve: {
+        alias: {
+          // 与主题内部别名一致，供自定义布局（ThoughtLayout）引用主题客户端组件
+          "@theme-hope": path.resolve(
+            __dirname,
+            "../../node_modules/vuepress-theme-hope/dist/client",
+          ),
+        },
+      },
       ssr: {
         // 搜索插件的客户端依赖里有 CSS 引用，需要交给 Vite 处理，
         // 否则 Node 直接以 ESM 加载 `.css` 会报 ERR_UNKNOWN_FILE_EXTENSION
@@ -72,10 +87,43 @@ export default defineUserConfig({
     },
 
     plugins: {
-      // 只有 src/posts 下的文章进入博客列表
+      // 三类平级内容都纳入博客体系（供归档、分类、标签、时间轴使用）
       blog: {
-        filter: (page) => Boolean(page.filePathRelative?.startsWith("posts/")),
+        filter: (page) =>
+          /^(posts|notes|thoughts)\//.test(page.filePathRelative ?? ""),
         excerptLength: 200,
+        // 博客 / 笔记是与「文章」平级的独立归档类型，分别生成 /blog/ 与 /note/ 列表页；
+        // /article/（文章）与 /blog/（博客）的列表 UI 由同名 Blog 布局分流实现
+        // （见 layouts/BlogLayoutWrapper.vue + client.ts），笔记等页面保持主题原生布局；
+        // 随想页为自定义布局页（见 layouts/ThoughtLayout.vue）
+        type: [
+          {
+            key: "blog",
+            path: "/blog/",
+            filter: (page: { filePathRelative?: string | null }) =>
+              Boolean(page.filePathRelative?.startsWith("posts/")),
+            frontmatter: () => ({
+              dir: { index: false },
+              index: false,
+              feed: false,
+              sitemap: false,
+              title: "博客",
+            }),
+          },
+          {
+            key: "note",
+            path: "/note/",
+            filter: (page: { filePathRelative?: string | null }) =>
+              Boolean(page.filePathRelative?.startsWith("notes/")),
+            frontmatter: () => ({
+              dir: { index: false },
+              index: false,
+              feed: false,
+              sitemap: false,
+              title: "笔记",
+            }),
+          },
+        ],
       },
       // 自动目录插件会为每个目录生成一个 Catalog 页（例如 /posts/），
       // 博客已有 /article/ 归档页，这里关掉避免重复

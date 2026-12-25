@@ -1,22 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="书不尽言">
-  <defs>
-    <!-- 墨色渐变 -->
-    <linearGradient id="inkGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#1a1a1a"/>
-      <stop offset="100%" stop-color="#4a4a4a"/>
-    </linearGradient>
-  </defs>
-  <!-- 宣纸底 -->
-  <rect x="2" y="2" width="60" height="60" rx="12" fill="#f5f0e8"/>
-  <!-- 水墨笔触 - 山形 -->
-  <path d="M8 52 Q12 38 18 40 Q22 32 28 36 Q32 28 38 34 Q44 30 48 38 Q52 36 56 42 L56 52Z"
-        fill="url(#inkGrad)" opacity="0.85"/>
-  <!-- 竹叶笔触 -->
-  <path d="M40 12 Q44 18 42 24 Q46 20 50 16 Q46 22 44 26"
-        fill="none" stroke="#2c2c2c" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
-  <path d="M34 16 Q38 22 36 28 Q40 24 44 20 Q40 26 38 30"
-        fill="none" stroke="#3a3a3a" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
-  <!-- 小印章 -->
-  <circle cx="50" cy="48" r="8" fill="none" stroke="#c23a2b" stroke-width="1.8" opacity="0.85"/>
-  <text x="45" y="51" font-family='"STKaiti","KaiTi",serif' font-size="8" fill="#c23a2b" opacity="0.85">言</text>
+  <!-- 极简：白底 + 墨蓝细线圆环 + 一点墨 -->
+  <rect width="64" height="64" rx="14" fill="#ffffff"/>
+  <circle cx="32" cy="32" r="17" fill="none" stroke="#33547a" stroke-width="1.4"/>
+  <circle cx="32" cy="32" r="3.4" fill="#33547a"/>
 </svg>
