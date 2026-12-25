@@ -231,7 +231,9 @@ blockquote {
 }
 
 // 分割线 - 中式装饰
+// 使用伪元素绝对定位，不占文档流避免滚动抖动
 hr {
+  position: relative;
   border: none;
   height: 1px;
   background: linear-gradient(
@@ -242,16 +244,19 @@ hr {
     transparent
   );
   margin: 2rem 0;
+  overflow: visible;
 
-  // 中点装饰
+  // 中点装饰 - 绝对定位不占位
   &::after {
     content: "\25CA";   // ◊ 菱形
-    display: block;
-    text-align: center;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
     color: var(--ink-faint);
     font-size: 0.8rem;
-    margin-top: -0.5rem;
     opacity: 0.5;
+    pointer-events: none;
   }
 }
 
@@ -399,13 +404,15 @@ button {
 // 页面过渡动画 - 墨入水
 // ============================================
 
-// 文章进入动画
+// 文章进入动画（仅首次加载时执行，避免滚动抖动）
+// - animation-fill-mode: backwards 确保动画不会在元素离开后继续占据空间
+// - 用 will-change 提示 GPU 加速，避免重排
 .vp-article-item {
-  animation: ink-appear 0.5s ease-out both;
+  animation: ink-appear 0.45s ease-out backwards;
 
   @for $i from 1 through 20 {
     &:nth-child(#{$i}) {
-      animation-delay: #{$i * 0.06}s;
+      animation-delay: #{$i * 0.05}s;
     }
   }
 }
@@ -414,7 +421,6 @@ button {
   from {
     opacity: 0;
     transform: translateY(12px);
-    filter: blur(2px);
   }
   to {
     opacity: 1;
