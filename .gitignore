@@ -6,3 +6,6 @@ src/.vuepress/public/assets/
 *.log
 .DS_Store
 Thumbs.db
+
+.chatdev
+attachments
