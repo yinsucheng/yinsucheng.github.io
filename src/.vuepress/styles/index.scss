@@ -15,20 +15,20 @@
   --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, Menlo, Consolas,
     monospace;
 
-  // 墨蓝印色系
-  --ink: #33547a;
-  --ink-deep: #27425f;
-  --ink-soft: rgb(51 84 122 / 8%);
-  --ink-softer: rgb(51 84 122 / 5%);
-  --ink-line: rgb(51 84 122 / 24%);
+  // 天青印色系（雨过天青云破处）
+  --ink: #3c7a8f;
+  --ink-deep: #2c5f73;
+  --ink-soft: rgb(60 122 143 / 8%);
+  --ink-softer: rgb(60 122 143 / 5%);
+  --ink-line: rgb(60 122 143 / 24%);
 
-  // 纸下投影（随想卡片语言）
+  // 纸下投影（随想卡片语言，暖纸上的墨影）
   --shadow-card:
-    0 1px 2px rgb(23 28 33 / 4%),
-    0 10px 28px -12px rgb(23 28 33 / 12%);
+    0 1px 2px rgb(74 63 40 / 5%),
+    0 10px 28px -12px rgb(74 63 40 / 14%);
   --shadow-card-hover:
-    0 2px 4px rgb(23 28 33 / 5%),
-    0 18px 36px -14px rgb(23 28 33 / 18%);
+    0 2px 4px rgb(74 63 40 / 6%),
+    0 18px 36px -14px rgb(74 63 40 / 20%);
 
   // 圆角与动效
   --radius-card: 14px;
@@ -43,18 +43,49 @@
   --blog-code-radius: 2px;
 }
 
+// Vampire Dark：夜的配色 —— 主题 accent 变量组切换为绯红，
+// 自定义令牌（--ink 系 = 组件用墨蓝位）同步换绯红衍生的「血晕」梯度
 html[data-theme="dark"] {
-  --ink: #7aa2cd;
-  --ink-deep: #9dbde0;
-  --ink-soft: rgb(122 162 205 / 10%);
-  --ink-softer: rgb(122 162 205 / 6%);
-  --ink-line: rgb(122 162 205 / 28%);
+  // 主题主色族：绯红瞳孔
+  --vp-c-accent: #c65a70;
+  --vp-c-accent-hover: #d37186;
+  --vp-c-accent-bg: #a8455a;
+  --vp-c-accent-soft: rgba(198, 90, 112, 0.16);
+  --vp-c-accent-text: #f7ecef;
+
+  // 组件令牌：绯红血晕梯度
+  --ink: #e08a9b;
+  --ink-deep: #f0aebc;
+  --ink-soft: rgb(224 138 155 / 10%);
+  --ink-softer: rgb(224 138 155 / 6%);
+  --ink-line: rgb(224 138 155 / 30%);
+
+  // 夜幕下的投影更沉
   --shadow-card:
-    0 1px 2px rgb(0 0 0 / 30%),
-    0 10px 28px -12px rgb(0 0 0 / 55%);
+    0 1px 2px rgb(0 0 0 / 35%),
+    0 10px 28px -12px rgb(0 0 0 / 60%);
   --shadow-card-hover:
-    0 2px 4px rgb(0 0 0 / 35%),
-    0 18px 36px -14px rgb(0 0 0 / 65%);
+    0 2px 4px rgb(0 0 0 / 40%),
+    0 18px 36px -14px rgb(0 0 0 / 70%);
+}
+
+// Vampire Dark：文章信息栏的类别/标签色板统一为「血晕」旗标软底
+// （保留主题旗标缺角外形，只替换彩虹色；权重高于主题 .colorN 规则）
+html[data-theme="dark"] {
+  .page-tag-item[class*="color"],
+  .page-category-item[class*="color"] {
+    background:
+      linear-gradient(135deg, transparent 0.75em, var(--ink-soft) 0) top,
+      linear-gradient(45deg, transparent 0.75em, var(--ink-soft) 0) bottom;
+    color: var(--ink);
+
+    &:hover {
+      background:
+        linear-gradient(135deg, transparent 0.75em, rgb(224 138 155 / 18%) 0) top,
+        linear-gradient(45deg, transparent 0.75em, rgb(224 138 155 / 18%) 0) bottom;
+      color: var(--ink-deep);
+    }
+  }
 }
 
 // SCSS 侧统一引用令牌（所有既有 $serif / $card-shadow 引用自动生效）

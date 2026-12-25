@@ -5,7 +5,6 @@ layout: About
 article: false
 timeline: false
 star: false
-date: false
 isOriginal: false
 pageInfo: false
 contributors: false
