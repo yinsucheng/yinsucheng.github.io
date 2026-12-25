@@ -389,8 +389,8 @@ onBeforeUnmount(() => {
 </template>
 
 <style lang="scss" scoped>
-$serif: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, serif;
-$mono: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace;
+$serif: var(--font-serif);
+$mono: var(--font-mono);
 
 .ab-layout {
   box-sizing: border-box;
@@ -654,7 +654,7 @@ $mono: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace;
   }
 }
 
-:global(html.dark) {
+:global(html[data-theme="dark"]) {
   .ab-pill {
     &.is-green { color: #6fbf9c; }
     &.is-rose { color: #e59ab0; }

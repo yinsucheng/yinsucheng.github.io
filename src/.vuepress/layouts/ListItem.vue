@@ -79,8 +79,7 @@ const openArticle = (event: MouseEvent): void => {
 }
 
 .bl-title {
-  font-family: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC",
-    SimSun, serif;
+  font-family: var(--font-serif);
   font-size: 1.15rem;
   font-weight: 600;
   line-height: 1.7;
@@ -100,8 +99,7 @@ const openArticle = (event: MouseEvent): void => {
 
 .bl-summary {
   margin: 0.5rem 0 0;
-  font-family: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC",
-    SimSun, serif;
+  font-family: var(--font-serif);
   font-size: 0.93rem;
   line-height: 1.95;
   color: var(--vp-c-text);

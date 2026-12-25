@@ -365,20 +365,16 @@ const formatDate = (timestamp: number): string => {
   break-inside: avoid;
   margin: 0 0 1.5rem;
   padding: 1.5rem 1.55rem 1.05rem;
-  border-radius: 14px;
-  background: var(--vp-c-bg);
-  box-shadow:
-    0 1px 2px rgb(23 28 33 / 4%),
-    0 10px 28px -12px rgb(23 28 33 / 12%);
+  border-radius: var(--radius-card);
+  background: var(--vp-c-bg-elv);
+  box-shadow: var(--shadow-card);
   transition:
     box-shadow 0.3s ease,
     transform 0.3s ease;
 
   &:hover {
     transform: translateY(-3px);
-    box-shadow:
-      0 2px 4px rgb(23 28 33 / 5%),
-      0 18px 36px -14px rgb(23 28 33 / 18%);
+    box-shadow: var(--shadow-card-hover);
 
     .th-title {
       color: var(--vp-c-accent);
@@ -404,8 +400,7 @@ const formatDate = (timestamp: number): string => {
   margin: 0 0 0.55rem;
   padding-bottom: 0;
   border-bottom: none;
-  font-family: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC",
-    SimSun, serif;
+  font-family: var(--font-serif);
   font-size: 1.02rem;
   font-weight: 600;
   line-height: 1.8;
@@ -415,8 +410,7 @@ const formatDate = (timestamp: number): string => {
 
 .th-text {
   margin: 0 0 0.35rem;
-  font-family: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC",
-    SimSun, serif;
+  font-family: var(--font-serif);
   font-size: 0.93rem;
   line-height: 1.95;
   color: var(--vp-c-text);
