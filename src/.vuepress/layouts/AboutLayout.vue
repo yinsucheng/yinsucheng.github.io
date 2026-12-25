@@ -389,7 +389,7 @@ onBeforeUnmount(() => {
 </template>
 
 <style lang="scss" scoped>
-$serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, serif;
+$serif: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, serif;
 $mono: "JetBrains Mono", "SFMono-Regular", Consolas, Menlo, monospace;
 
 .ab-layout {

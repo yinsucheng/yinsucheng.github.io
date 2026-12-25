@@ -26,11 +26,24 @@ html {
 }
 
 // ============================================
-// 全局排印
+// 全局排印 —— 以「随想」页为基调：
+// 阅读内容（标题 / 正文 / 摘要 / 引用）走衬线，UI 元素（导航 / chips / meta / 按钮）保持无衬线
 // ============================================
 
+// 随想页同款衬线栈
+$serif: Georgia, "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun,
+  serif;
+
+// 随想页同款柔和卡片阴影
+$card-shadow:
+  0 1px 2px rgb(23 28 33 / 4%),
+  0 10px 28px -12px rgb(23 28 33 / 12%);
+$card-shadow-hover:
+  0 2px 4px rgb(23 28 33 / 5%),
+  0 18px 36px -14px rgb(23 28 33 / 18%);
+
 body {
-  // 纤细无衬线字体栈（直接声明，可靠生效）
+  // UI 基调：纤细无衬线字体栈（直接声明，可靠生效）
   font-family: "PingFang SC", "HarmonyOS Sans SC", "Source Han Sans SC",
     "Noto Sans SC", "Microsoft YaHei Light", "Helvetica Neue", Helvetica,
     Arial, sans-serif;
@@ -48,29 +61,40 @@ samp {
     monospace;
 }
 
-// 正文行距放宽，长文阅读舒适
-#markdown-content {
-  line-height: 2;
-
-  p {
-    margin-block: 1.25em;
-  }
-}
-
-// 标题：细字重 + 微字距，不用粗黑
+// 标题：随想同款衬线 + 600 字重
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-  font-weight: 500;
+  font-family: $serif;
+  font-weight: 600;
   letter-spacing: 0.02em;
 }
 
 h2 {
   padding-bottom: 0.45rem;
   border-bottom: 1px solid var(--hairline);
+}
+
+// 正文行距放宽，长文阅读舒适；阅读文字换衬线（表格保持无衬线，代码保持等宽）
+#markdown-content {
+  line-height: 1.95;
+
+  p,
+  li,
+  blockquote {
+    font-family: $serif;
+  }
+
+  p {
+    margin-block: 1.25em;
+  }
+
+  table {
+    font-family: inherit;
+  }
 }
 
 // ============================================
@@ -101,16 +125,18 @@ h2 {
 
 .vp-blog-hero-title {
   color: var(--vp-c-text);
-  font-weight: 400;
+  font-family: $serif;
+  font-weight: 600;
   font-size: 2.35rem;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
 }
 
 .vp-blog-hero-description {
   color: var(--vp-c-text-mute);
-  font-weight: 300;
+  font-family: $serif;
+  font-weight: 400;
   font-size: 1.15rem;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
 }
 
 // ============================================
@@ -125,27 +151,90 @@ h2 {
 }
 
 // ============================================
-// 卡片（首页入口 / 博主信息）- 白底发丝框
+// 卡片（首页入口 / 博主信息）- 随想同款：无框软阴影 + 14px 圆角 + 轻浮起
 // ============================================
 
 .vp-project-card {
   background: var(--vp-c-bg);
-  border: 1px solid var(--hairline);
-  border-radius: 4px;
-  box-shadow: none;
-  transition: border-color 0.25s ease;
+  border: none;
+  border-radius: 14px;
+  box-shadow: $card-shadow;
+  transition:
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
 
   &:hover {
-    border-color: var(--vp-c-border-hard);
-    box-shadow: none;
-    transform: none;
+    box-shadow: $card-shadow-hover;
+    transform: translateY(-3px);
   }
 }
 
+.vp-project-name {
+  font-family: $serif;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+// ============================================
+// 分类 / 标签索引 + 时间轴 —— 随想配色统一：
+// 替换主题彩色色板为墨蓝软底胶囊，时间轴标题衬线
+// ============================================
+
+.vp-category-list,
+.vp-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  li {
+    display: inline-flex;
+    margin: 0;
+  }
+
+  .vp-category,
+  .vp-tag {
+    padding: 0.35rem 0.95rem;
+    border-radius: 999px;
+    // 覆盖主题 colorN 色板（含 dark 变体），统一为随想墨蓝软底
+    background: color-mix(in srgb, var(--vp-c-accent) 8%, transparent) !important;
+    color: var(--vp-c-accent) !important;
+    box-shadow: none;
+    font-size: 0.88rem;
+    transition:
+      box-shadow 0.3s ease,
+      transform 0.3s ease;
+
+    &:hover {
+      box-shadow: $card-shadow;
+      transform: translateY(-2px);
+    }
+
+    &.active {
+      background: var(--vp-c-accent-bg) !important;
+      color: #fff !important;
+    }
+
+    .vp-category-count,
+    .vp-tag-count {
+      background: color-mix(in srgb, var(--vp-c-accent) 16%, transparent);
+      color: var(--vp-c-accent);
+    }
+  }
+}
+
+// 时间轴：标题衬线（年份标题是 h3，已继承全局衬线）
+.timeline-title {
+  font-family: $serif;
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
 .vp-blogger-info {
-  border-radius: 0;
+  border-radius: 14px;
   border: none;
-  box-shadow: none;
+  background: var(--vp-c-bg);
+  box-shadow: $card-shadow;
 }
 
 .vp-blogger-avatar {
@@ -159,7 +248,8 @@ h2 {
 }
 
 .vp-blogger-name {
-  font-weight: 500;
+  font-family: $serif;
+  font-weight: 600;
   letter-spacing: 0.06em;
 }
 
