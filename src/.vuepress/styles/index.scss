@@ -147,6 +147,22 @@ h2 {
   border-bottom: 1px solid var(--vp-c-divider);
 }
 
+// Logo（黑图白底 PNG）：
+// 明色 multiply —— 白底融进纸面，只留墨色笔触
+// 暗色 invert + screen —— 笔触翻白，白底退场
+.vp-nav-logo {
+  mix-blend-mode: multiply;
+}
+
+html[data-theme="dark"] .vp-nav-logo,
+html[data-theme="dark"] .vp-blogger-avatar {
+  filter: invert(1);
+}
+
+html[data-theme="dark"] .vp-nav-logo {
+  mix-blend-mode: screen;
+}
+
 // ============================================
 // 首页 Hero - 留白 + 细字，不配图
 // ============================================
@@ -463,6 +479,118 @@ img {
 
   .vp-blog-hero-title {
     font-size: 1.8rem;
+  }
+}
+
+// ============================================
+// 首页博主信息卡（vp-blog-info）自适应：
+// ≥1024：右侧 300px sticky 侧栏（主题原样）
+// ≤1023：落到文章列表下方，通栏横版卡（头像左 / 姓名简介中 / 统计右）
+// ≤559 ：横版卡内统计换行到底部，不再像主题那样直接隐藏
+// ============================================
+
+@media (width <= 1023px) {
+  .vp-blog-home .blog-page-wrapper {
+    flex-wrap: wrap;
+  }
+
+  .vp-blog-home .vp-blog-main {
+    flex: 1 1 100%;
+    max-width: 780px;
+    margin-inline: auto;
+  }
+
+  .vp-page .vp-blog-info-wrapper {
+    position: static;
+    display: block;
+    order: 2;
+    flex: 1 1 100%;
+    width: auto;
+    max-width: 780px;
+    margin: 1.25rem auto 0;
+  }
+
+  // 隐藏移动端侧栏自带的 InfoList（类型切换图标 + 最新文章快捷列表），
+  // 避免与页面主列表重复，信息卡区域只保留博主卡
+  .vp-blog-info-wrapper .vp-blog-infos {
+    display: none;
+  }
+
+  // 横版卡：头像左 / 姓名简介中 / 统计右
+  .vp-blog-home .vp-blogger-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1.5rem;
+    padding: 1.15rem 1.5rem;
+    border-radius: var(--radius-card);
+  }
+
+  // 头像 + 文字列：网格两列，避免窄屏把姓名挤成竖排
+  .vp-blog-home .vp-blogger {
+    display: grid;
+    flex: 1;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.1rem 1.1rem;
+    align-items: center;
+    min-width: 0;
+    padding: 0;
+    text-align: left;
+
+    .vp-blogger-avatar {
+      grid-area: 1 / 1 / span 2;
+      width: 4.25rem;
+      height: 4.25rem;
+      margin: 0;
+    }
+
+    .vp-blogger-name {
+      grid-area: 1 / 2;
+      margin: 0;
+      font-size: 1.1rem;
+    }
+
+    .vp-blogger-description {
+      grid-area: 2 / 2;
+      margin: 0.25rem 0 0;
+      font-size: 0.85rem;
+      line-height: 1.7;
+    }
+  }
+
+  .vp-blog-home .vp-blog-counts {
+    flex: none;
+    width: auto;
+    margin: 0;
+    justify-content: flex-end;
+    gap: 1.8rem;
+  }
+
+  // 社交图标并入统计行右侧
+  .vp-blog-home .vp-social-medias {
+    display: flex;
+    flex: none;
+    gap: 0.6rem;
+    margin: 0;
+  }
+}
+
+// 窄屏：统计与社交图标落到卡片底部整行
+@media (width <= 559px) {
+  .vp-blog-home .vp-blogger-info {
+    gap: 0.75rem 1rem;
+    padding: 1.1rem 1.15rem;
+  }
+
+  .vp-blog-home .vp-blog-counts {
+    flex: 1 1 100%;
+    justify-content: space-evenly;
+    gap: 0;
+  }
+
+  .vp-blog-home .vp-social-medias {
+    flex: 1 1 100%;
+    justify-content: center;
   }
 }
 

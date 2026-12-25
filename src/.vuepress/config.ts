@@ -15,7 +15,7 @@ export default defineUserConfig({
   lang: "zh-CN",
   title: "书不尽言",
   description: "记录代码、思考与生活",
-  head: [["link", { rel: "icon", href: "/logo.svg" }]],
+  head: [["link", { rel: "icon", href: "/logo.png" }]],
 
   // 注册自定义布局（随想页 ThoughtLayout）
   clientConfigFile: path.resolve(__dirname, "./client.ts"),
@@ -60,14 +60,14 @@ export default defineUserConfig({
       url: HOSTNAME,
     },
 
-    logo: "/logo.svg",
+    logo: "/logo.png",
     navbar,
     sidebar,
 
     // 博主信息：显示在首页与文章列表的作者卡片
     blog: {
       name: "书言",
-      avatar: "/avatar.svg",
+      avatar: "/logo.png",
       description: "前端开发者，喜欢把复杂的问题写简单。",
       intro: "/about/",
       medias: {

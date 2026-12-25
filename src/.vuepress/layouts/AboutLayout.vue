@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import { onBeforeUnmount, onMounted, ref } from "vue";
+import { withBase } from "vuepress/client";
 import { Layout as ParentLayout } from "@theme-hope/layouts/base/index.js";
 import { providePageContext } from "./pageContext.js";
 
@@ -201,7 +202,7 @@ onBeforeUnmount(() => {
       <main class="ab-main">
         <!-- 关于 -->
         <section id="ab-about" class="ab-hero">
-          <div class="ab-avatar">书</div>
+          <img class="ab-avatar" :src="withBase('/logo.png')" alt="书言">
           <div class="ab-hero-body">
             <div class="ab-name-row">
               <h1 class="ab-name">书言</h1>
@@ -460,17 +461,16 @@ $mono: var(--font-mono);
 }
 
 .ab-avatar {
-  display: grid;
   flex: none;
-  place-items: center;
   width: 84px;
   height: 84px;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--vp-c-accent) 8%, transparent);
-  color: var(--vp-c-accent);
-  font-family: $serif;
-  font-size: 2rem;
-  font-weight: 600;
+  object-fit: cover;
+}
+
+// scoped 只给末级选择器加哈希，祖先用原生属性选择器即可穿透
+html[data-theme="dark"] .ab-avatar {
+  filter: invert(1);
 }
 
 .ab-name-row {
@@ -654,7 +654,7 @@ $mono: var(--font-mono);
   }
 }
 
-:global(html[data-theme="dark"]) {
+html[data-theme="dark"] {
   .ab-pill {
     &.is-green { color: #6fbf9c; }
     &.is-rose { color: #e59ab0; }
