@@ -42,6 +42,21 @@ Blog
 | 首页文案与入口卡片 | `src/README.md` |
 | 关于页 | `src/about/README.md` |
 | 图标 | 替换 `src/.vuepress/public/logo.svg`、`avatar.svg` |
+| 首页背景图 | 往 `src/.vuepress/public/hero/` 丢图（jpg / png / webp / avif / svg） |
+
+## 首页全屏背景（hero）
+
+`public/hero/` 是一个素材池：放进去的图片自动进入轮换，删掉即移出，不用改代码。
+选图按「当天日期」哈希，同一天的访客看到同一张，刷新也不跳变；
+池子为空或图片加载失败时回退到内置墨蓝渐变，不会白屏。
+
+首屏铺满一屏（背景 + 标题 + 下滑按钮），navbar 只在滚过 hero 高度 85% 后淡入。
+相关实现：`src/.vuepress/layouts/HomeHeroBg.vue`（背景层）、
+`src/.vuepress/layouts/HomeNavReveal.vue`（navbar 显现）、
+`src/.vuepress/layouts/BlogLayoutWrapper.vue`（经主题 `heroBg` 插槽注入），
+样式在 `src/.vuepress/styles/index.scss` 末尾「首页 hero」一节。
+
+建议素材：横向 ≥1920px、明度偏低或主体在上三分之一，标题压在中部才有对比度。
 
 ## 写一篇新文章
 

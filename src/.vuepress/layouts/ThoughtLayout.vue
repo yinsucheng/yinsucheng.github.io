@@ -1,39 +1,16 @@
 <script lang="ts" setup>
 import { computed, ref } from "vue";
-import { RouteLink, resolveRoute } from "vuepress/client";
+import { RouteLink } from "vuepress/client";
 import { Layout as ParentLayout } from "@theme-hope/layouts/base/index.js";
 import { providePageContext } from "./pageContext.js";
-// @ts-expect-error blog 插件的临时虚拟模块，SSR 与 CSR 均可用
-import { store } from "@temp/blog/store";
+import { useThoughtMeta, type ThoughtMeta as ThoughtItem } from "./thoughtPages.js";
 
 providePageContext();
 
-interface ThoughtItem {
-  path: string;
-  title: string;
-  date: number;
-  excerpt: string;
-  tags: string[];
-}
+// 随想数据：routeMeta 注入（thought-route-meta 插件），详见 thoughtPages.ts
+const allThoughts = useThoughtMeta();
 
 const ALL = "全部";
-
-// 全部随想（数据来自 blog store，新文章自动出现）
-const allThoughts = computed<ThoughtItem[]>(() =>
-  Object.values(store)
-    .map((key: string) => resolveRoute(key))
-    .filter(
-      (route: { path: string; meta?: Record<string, unknown> }) =>
-        route.path.startsWith("/thoughts/") && Boolean(route.meta?.title),
-    )
-    .map((route: { path: string; meta?: Record<string, unknown> }) => ({
-      path: route.path,
-      title: String(route.meta?.title ?? ""),
-      date: Number(route.meta?.date ?? 0),
-      excerpt: String(route.meta?.excerpt ?? ""),
-      tags: (route.meta?.tag as string[] | undefined) ?? [],
-    })),
-);
 
 // 标签按使用频次排序
 const tags = computed<string[]>(() => {
@@ -157,8 +134,17 @@ const formatDate = (timestamp: number): string => {
 
           <div class="th-foot">
             <span class="th-date">{{ formatDate(item.date) }}</span>
+            <span v-if="item.categories.length" class="th-cats">
+              <span
+                v-for="category in item.categories"
+                :key="category"
+                class="bl-cat"
+              >
+                {{ category }}
+              </span>
+            </span>
             <span class="th-tags">
-              <span v-for="tag in item.tags" :key="tag" class="th-tag">
+              <span v-for="tag in item.tags" :key="tag" class="bl-tag">
                 {{ tag }}
               </span>
             </span>
@@ -430,18 +416,16 @@ const formatDate = (timestamp: number): string => {
   font-variant-numeric: tabular-nums;
 }
 
-.th-tags {
+.th-cats {
   display: inline-flex;
   flex-wrap: wrap;
   gap: 0.4rem;
 }
 
-.th-tag {
-  padding: 0.08rem 0.6rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--vp-c-accent) 9%, transparent);
-  color: var(--vp-c-accent);
-  font-size: 0.78rem;
+.th-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
 }
 
 .th-empty {

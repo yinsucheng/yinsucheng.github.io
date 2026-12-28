@@ -36,6 +36,10 @@
   --radius-pill: 999px;
   --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
 
+  // 「分类 = 印」实底胶囊上的文字色（明：纸白；暗：夜幕，见下方 dark 覆盖），
+  // 与「标签 = 注」的淡墨纯文字形成形状 / 底色 / 字重三重区分
+  --chip-on-ink: #fffdfa;
+
   // 旧变量别名（历史引用桥接）
   --hairline: var(--vp-c-divider);
   --ink-blue: var(--ink);
@@ -59,6 +63,9 @@ html[data-theme="dark"] {
   --ink-soft: rgb(224 138 155 / 10%);
   --ink-softer: rgb(224 138 155 / 6%);
   --ink-line: rgb(224 138 155 / 30%);
+
+  // 暗色下 --ink 变浅，分类实底章上的文字随之改回夜幕色
+  --chip-on-ink: #171016;
 
   // 夜幕下的投影更沉
   --shadow-card:
@@ -195,22 +202,12 @@ html[data-theme="dark"] .vp-nav-logo {
 }
 
 // ============================================
-// 首页 Hero - 留白 + 细字，不配图
+// 首页 Hero 排印（背景与首屏布局见文件末尾「首页 hero 全屏」一节）
+// 旧方案是「留白 + 不配图 + 340px」，现由全屏背景 hero 取代，
+// 这里只保留字型字重，颜色交给 hero 的亮色文字方案
 // ============================================
 
-.vp-blog-hero {
-  height: 340px;
-  margin: 2.5rem 0 2rem;
-  color: var(--vp-c-text);
-
-  // 背景遮罩彻底移除（纯白空间）
-  .vp-blog-mask {
-    display: none !important;
-  }
-}
-
 .vp-blog-hero-title {
-  color: var(--vp-c-text);
   font-family: $serif;
   font-weight: 600;
   font-size: 2.35rem;
@@ -218,7 +215,6 @@ html[data-theme="dark"] .vp-nav-logo {
 }
 
 .vp-blog-hero-description {
-  color: var(--vp-c-text-mute);
   font-family: $serif;
   font-weight: 400;
   font-size: 1.15rem;
@@ -306,6 +302,85 @@ html[data-theme="dark"] .vp-nav-logo {
       background: color-mix(in srgb, var(--vp-c-accent) 16%, transparent);
       color: var(--vp-c-accent);
     }
+  }
+}
+
+// ============================================
+// 信息卡词云（vp-blog-infos 内的标签 / 分类）——
+// 字号与配色档位由文章数加权（见 layouts/wordCloud.ts），
+// 词面保持原生链接，暗色模式跟随主题变量；归档页仍用上方胶囊样式
+// ============================================
+
+.vp-word-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.9rem;
+  margin: 0.4rem 0 0.35rem;
+  padding: 0;
+  list-style: none;
+  line-height: 2.1;
+
+  li {
+    display: inline-flex;
+    margin: 0;
+  }
+}
+
+.vp-word {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.12em;
+  font-family: $serif;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  // 兜底色：不支持 color-mix 的浏览器仍用墨蓝
+  color: var(--vp-c-accent);
+  color: color-mix(in srgb, var(--vp-c-accent) 40%, var(--vp-c-text));
+  opacity: 0.88;
+  transition:
+    color 0.25s ease,
+    opacity 0.25s ease,
+    transform 0.25s ease;
+
+  // 词频档位越高越贴近主色、越实
+  &.tier-2 {
+    color: color-mix(in srgb, var(--vp-c-accent) 58%, var(--vp-c-text));
+  }
+
+  &.tier-3 {
+    color: color-mix(in srgb, var(--vp-c-accent) 78%, var(--vp-c-text));
+  }
+
+  &.tier-4 {
+    color: var(--vp-c-accent-bg);
+    font-weight: 600;
+    opacity: 1;
+  }
+
+  .vp-word-count {
+    font-size: 0.6em;
+    line-height: 1.6;
+    opacity: 0.45;
+  }
+
+  &:hover {
+    color: var(--vp-c-accent-bg);
+    opacity: 1;
+    transform: translateY(-1px);
+
+    .vp-word-count {
+      opacity: 0.7;
+    }
+  }
+
+  &.active {
+    color: var(--vp-c-accent-bg);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
   }
 }
 
@@ -423,24 +498,10 @@ img {
 }
 
 // ============================================
-// 归档页类型 tab - 顺序调整为：全部 | 博客 | 笔记 | 星标
-// DOM 默认顺序：全部、星标、博客、笔记、随想；随想不进 tab（从顶部导航进入）
+// 归档页类型 tab - 移除「博客 / 笔记」两类归档后仅剩「全部 | 星标」，
+// DOM 顺序已符合预期，不再需要 :has() 重排
 .vp-article-type-wrapper {
   font-weight: 500;
-
-  .vp-article-type {
-    &:has(a[href="/blog/"]) {
-      order: 1;
-    }
-
-    &:has(a[href="/note/"]) {
-      order: 2;
-    }
-
-    &:has(a[href="/star/"]) {
-      order: 3;
-    }
-  }
 }
 
 // 分页 - hairline 方形，墨蓝当前页
@@ -541,10 +602,21 @@ img {
     margin: 1.25rem auto 0;
   }
 
-  // 隐藏移动端侧栏自带的 InfoList（类型切换图标 + 最新文章快捷列表），
-  // 避免与页面主列表重复，信息卡区域只保留博主卡
+  // 信息卡（类型切换 + 默认标签词云）在移动端不再整体隐藏，
+  // 收纳成博主卡下方的描边小卡，词云在手机首页同样可见
   .vp-blog-info-wrapper .vp-blog-infos {
-    display: none;
+    margin: 0.9rem 0 0;
+    padding: 0.85rem 1rem 0.5rem;
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-card);
+    background: var(--vp-c-bg-elv);
+  }
+
+  // 类型切换按钮收紧，避免四个图标在窄屏挤出一行空隙
+  .vp-blog-info-wrapper .vp-blog-type-button {
+    width: 38px;
+    height: 38px;
+    margin: 0 4px;
   }
 
   // 横版卡：头像左 / 姓名简介中 / 统计右
@@ -691,3 +763,230 @@ img {
     text-decoration-color: var(--ink);
   }
 }
+
+// ============================================
+// 首页 hero：首屏铺满一屏（自动背景图 + 标题），navbar 滚到 hero 末尾才淡入
+// 背景素材池 public/hero/，按天选图见 layouts/HomeHeroBg.vue，
+// 显现阈值见 layouts/HomeNavReveal.vue
+// ============================================
+
+// navbar 本身 position: fixed，不占文档流，隐藏只走位移 + 透明度，不会抖动布局。
+// 用 :has(.vp-blog-home) 让 SSG 首帧就是隐藏态，避免水合后 navbar 才收起的闪动。
+.theme-container:has(.vp-blog-home) {
+  #navbar.vp-navbar {
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-100%);
+    transition:
+      opacity 0.35s var(--ease),
+      transform 0.35s var(--ease),
+      background-color 0.3s var(--ease),
+      box-shadow 0.3s var(--ease);
+  }
+}
+
+html.home-nav-revealed .theme-container:has(.vp-blog-home) #navbar.vp-navbar {
+  pointer-events: auto;
+  opacity: 1;
+  transform: none;
+}
+
+.theme-container .vp-page.vp-blog-home {
+  // hero 真·全屏：抹掉 .vp-page 为 fixed navbar 预留的顶部留白
+  padding-top: 0;
+
+  // 覆盖主题 hero-fullscreen 的 calc(100vh - navbar)：首屏 navbar 不占位；
+  // 主题给 hero 加了 40px 顶部外边距，会把整屏顶下去，这里抹平
+  .vp-blog-hero {
+    height: 100vh;
+    height: 100svh;
+    margin-top: 0;
+  }
+
+  // bgImage: false 会让主题给 hero 加 no-bg（正文色文字）；
+  // 这里背景由素材池提供，标题改用亮字 + 柔光投影保证任意素材上都可读
+  .vp-blog-hero.no-bg {
+    color: #eef3f7;
+  }
+
+  .vp-blog-hero-title {
+    font-family: $serif;
+    font-size: 2.6rem;
+    letter-spacing: 0.06em;
+    text-shadow: 0 2px 24px rgb(6 16 24 / 45%);
+
+    @media (min-width: 1440px) {
+      font-size: 3rem;
+    }
+
+    @media (max-width: 719px) {
+      font-size: 2.05rem;
+    }
+  }
+
+  .vp-blog-hero-description {
+    color: rgb(238 243 247 / 84%);
+    letter-spacing: 0.08em;
+    text-shadow: 0 1px 12px rgb(6 16 24 / 40%);
+  }
+}
+
+// 背景层：素材池为空、图片未加载完或加载失败时，露出这层墨蓝渐变兜底，不白屏
+.vp-blog-hero > .vp-hero-photo {
+  // 主题给 hero 直接子元素加了 relative + z-index: 2，这里压回背景层
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 100% at 72% 18%, rgb(60 122 143 / 28%), transparent 62%),
+    linear-gradient(158deg, #10222e 0%, #1b3d4e 52%, #2d5f72 100%);
+}
+
+// navbar 显现阈值哨兵：由 HomeNavReveal.vue 注入 hero 内，只有几何、没有视觉。
+// 必须带 .vp-blog-hero > 前缀抬高权重，否则会被主题的
+// `.vp-blog-hero > :not(.vp-blog-mask) { position: relative }` 顶掉定位。
+.vp-blog-hero > .vp-hero-nav-marker {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+.vp-hero-photo-img {
+  position: absolute;
+  inset: -3%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  opacity: 0;
+  transform: scale(1.04);
+  transition:
+    opacity 0.9s var(--ease),
+    transform 1.8s var(--ease);
+
+  &.is-ready {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// 压暗层：让标题在任何素材上都稳；暗色模式再深一档
+.vp-hero-photo-tint {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(115% 85% at 50% 34%, rgb(8 20 28 / 6%), rgb(8 20 28 / 42%)),
+    linear-gradient(
+      180deg,
+      rgb(8 20 28 / 24%) 0%,
+      rgb(8 20 28 / 8%) 46%,
+      rgb(8 20 28 / 58%) 100%
+    );
+}
+
+html[data-theme="dark"] .vp-hero-photo-tint {
+  background:
+    radial-gradient(115% 85% at 50% 34%, rgb(4 10 16 / 16%), rgb(4 10 16 / 54%)),
+    linear-gradient(
+      180deg,
+      rgb(4 10 16 / 34%) 0%,
+      rgb(4 10 16 / 16%) 46%,
+      rgb(4 10 16 / 66%) 100%
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-container:has(.vp-blog-home) #navbar.vp-navbar {
+    transition: none;
+  }
+
+  .vp-hero-photo-img {
+    transform: none;
+    transition: none;
+  }
+}
+
+// ============================================
+// 分类与标签：两种视觉语言
+//   分类 = 「印」：天青实底胶囊 + 反白文字，取自 frontmatter `category`
+//   标签 = 「注」：无底无框的 #纯文字，只以井号前缀存在
+// 列表项 / 详情页信息栏 / 随想卡片共用同一份，故放在全局样式表里
+// （原先写在 ListItem.vue 的全局块，未加载该组件的页面会丢样式）。
+// ============================================
+
+// meta 行：用「55% 墨色」而不是整行 opacity 压淡，
+// 否则实底分类章会被父级 opacity 一并糊掉，与标签的对比就没了
+.bl-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.75rem;
+  font-size: 0.82rem;
+  color: var(--vp-c-text-mute); // 兜底：不支持 color-mix 时用重墨
+  color: color-mix(in srgb, var(--vp-c-text) 55%, transparent);
+}
+
+.bl-date {
+  font-variant-numeric: tabular-nums;
+}
+
+.bl-cats,
+.bl-tags {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.bl-cats {
+  margin-left: 0.15rem;
+}
+
+.bl-tags {
+  margin-left: 0.2rem;
+}
+
+// 分类 = 「印」：形状（胶囊）、底色（实底）、字重（600）三处同时区别于标签
+.bl-cat {
+  padding: 0.1rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  color: var(--chip-on-ink);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+// 标签 = 「注」：跟 meta 同色的普通文字，井号由伪元素给出，不再占 markup
+.bl-tag {
+  font-size: 0.8rem;
+  white-space: nowrap;
+
+  &::before {
+    content: "#";
+    margin-right: 0.08em;
+    opacity: 0.55;
+  }
+}
+
+// 详情页里两者都可跳归档页：分类加深章色，标签现出下划线
+.bl-cat.clickable,
+.bl-tag.clickable {
+  cursor: pointer;
+}
+
+.bl-cat.clickable:hover {
+  background: var(--ink-deep);
+}
+
+.bl-tag.clickable:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+

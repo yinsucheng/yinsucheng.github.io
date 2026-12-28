@@ -1,6 +1,7 @@
 ---
 title: CSS Grid 的 auto-fit 和 auto-fill 到底什么区别
 date: 2025-12-27
+category: 前端
 tag:
   - CSS
   - Grid

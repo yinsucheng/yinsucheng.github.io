@@ -1,11 +1,10 @@
 <script lang="ts" setup>
 import { computed, ref } from "vue";
 import { resolveRoute } from "vuepress/client";
-import { useRoute } from "vue-router";
 import { Layout as ParentLayout } from "@theme-hope/layouts/base/index.js";
 import { providePageContext } from "./pageContext.js";
 import ListItem from "./ListItem.vue";
-import { kindOf, type ListItemData as BlogItem } from "./listItemUtils.js";
+import { type ListItemData as BlogItem } from "./listItemUtils.js";
 // @ts-expect-error blog 插件的临时虚拟模块，SSR 与 CSR 均可用
 import { store } from "@temp/blog/store";
 
@@ -14,13 +13,8 @@ providePageContext();
 const ALL = "全部";
 const PAGE_SIZE = 8;
 
-// 语境开关：/blog/ 只列长文（posts/）；/article/ 文章页聚合全部内容类型
-const currentRoute = useRoute();
-const scopePattern = computed(() =>
-  currentRoute.path.startsWith("/blog/")
-    ? /^\/posts\//
-    : /^(\/posts\/|\/notes\/|\/thoughts\/)/,
-);
+// 收录范围：/article/（文章）列表；随想（/thoughts/）独立，不在此列
+const scopePattern = /^(\/posts\/|\/notes\/)/;
 
 // 内容数据来自 blog store，新文章自动出现
 const allItems = computed<BlogItem[]>(() =>
@@ -28,14 +22,13 @@ const allItems = computed<BlogItem[]>(() =>
     .map((key: string) => resolveRoute(key))
     .filter(
       (route: { path: string; meta?: Record<string, unknown> }) =>
-        scopePattern.value.test(route.path) && Boolean(route.meta?.title),
+        scopePattern.test(route.path) && Boolean(route.meta?.title),
     )
     .map((route: { path: string; meta?: Record<string, unknown> }) => ({
       path: route.path,
       title: String(route.meta?.title ?? ""),
       date: Number(route.meta?.date ?? 0),
       excerpt: String(route.meta?.excerpt ?? ""),
-      kind: kindOf(route.path),
       categories: (route.meta?.category as string[] | undefined) ?? [],
       tags: (route.meta?.tag as string[] | undefined) ?? [],
       minutes: Number(

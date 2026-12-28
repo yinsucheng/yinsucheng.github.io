@@ -1,11 +1,7 @@
 <script lang="ts" setup>
 import { computed } from "vue";
 import ListItem from "./ListItem.vue";
-import {
-  asArray,
-  kindOf,
-  type ListItemData,
-} from "./listItemUtils.js";
+import { asArray, type ListItemData } from "./listItemUtils.js";
 
 /**
  * 主题原生 ArticleItem 的替身（经 Vite alias 注入，见 .vuepress/config.ts）。
@@ -22,7 +18,6 @@ const item = computed<ListItemData>(() => ({
   title: String(props.info.title ?? ""),
   date: Number(props.info.date ?? 0),
   excerpt: String(props.info.excerpt ?? ""),
-  kind: kindOf(props.path),
   categories: asArray(props.info.category),
   tags: asArray(props.info.tag),
   minutes: Number(

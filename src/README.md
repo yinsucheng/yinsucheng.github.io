@@ -6,16 +6,11 @@ title: 书不尽言
 heroText: 书不尽言
 heroImage: false
 tagline: 记录代码、思考与生活
+# 背景图由 public/hero/ 素材池按天自动挑选（见 layouts/HomeHeroBg.vue），
+# 这里显式关掉主题的固定背景图，heroFullScreen 让首屏铺满一屏
 bgImage: false
+heroFullScreen: true
 projects:
-  - name: 博客
-    desc: 完整的博客文章
-    link: /blog/
-    icon: book
-  - name: 笔记
-    desc: 短小精悍的知识片段
-    link: /note/
-    icon: note
   - name: 随想
     desc: 零星的想法和观察
     link: /thought/

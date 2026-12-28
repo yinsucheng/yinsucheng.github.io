@@ -1,6 +1,7 @@
 ---
 title: 理解 JavaScript 的闭包就是理解作用域链
 date: 2025-12-28
+category: 前端
 tag:
   - JavaScript
   - 闭包

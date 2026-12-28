@@ -20,17 +20,77 @@ export default defineUserConfig({
   // 注册自定义布局（随想页 ThoughtLayout）
   clientConfigFile: path.resolve(__dirname, "./client.ts"),
 
+  plugins: [
+    // 随想已退出 blog filter，blog 插件不再为其注入 routeMeta；
+    // 这里把 frontmatter 的 date/category/tag/excerpt 复制进 routeMeta，
+    // 供 /thought/ 页经 useRoutes() 读取（机制与 blog 注入等同）
+    {
+      name: "thought-route-meta",
+      extendsPage: (page) => {
+        const rel = page.filePathRelative ?? "";
+        if (!rel.startsWith("thoughts/")) return;
+        const { date, category, tag, excerpt } = page.frontmatter as {
+          date?: unknown;
+          category?: unknown;
+          tag?: unknown;
+          excerpt?: unknown;
+        };
+        Object.assign(page.routeMeta, { date, category, tag, excerpt });
+      },
+    },
+  ],
+
   bundler: viteBundler({
     viteOptions: {
       resolve: {
         alias: [
+          // 详情页头部信息栏 PageInfo 替换为与列表 meta 同构的组件
+          {
+            find: /^@theme-hope\/components\/info\/PageInfo$/,
+            replacement: path.resolve(
+              __dirname,
+              "./layouts/PageInfoAdapter.vue",
+            ),
+          },
           // 主题原生列表项 ArticleItem 替换为统一 ListItem 组件，
-          // 使首页 / 分类 / 星标 / 笔记 / 时间轴列表与文章页 1:1 一致
+          // 使首页 / 分类 / 星标 / 时间轴列表与文章页 1:1 一致
           {
             find: /^@theme-hope\/components\/blog\/ArticleItem$/,
             replacement: path.resolve(
               __dirname,
               "./layouts/ArticleItemAdapter.vue",
+            ),
+          },
+          // 首页文章列表只展示最新 10 条（同样只匹配无后缀引用，
+          // 分类 / 标签 / 星标等列表页由适配器原样透传给主题组件）
+          {
+            find: /^@theme-hope\/components\/blog\/ArticleList$/,
+            replacement: path.resolve(
+              __dirname,
+              "./layouts/ArticleListAdapter.vue",
+            ),
+          },
+          // 信息卡（vp-blog-infos）内的标签 / 分类改用词云：
+          // InfoList 负责下发词云开关并把默认面板设为标签，
+          // TagList / CategoryList 依据开关分流（信息卡=词云；/tag/ 与 /category/ 归档页=主题原样）。
+          // 这三个 find 只匹配主题内部「无后缀」的引用，自定义组件里带 .js 后缀的
+          // 导入仍指向主题原始实现，据此避免 alias 自引用。
+          {
+            find: /^@theme-hope\/components\/blog\/InfoList$/,
+            replacement: path.resolve(
+              __dirname,
+              "./layouts/InfoCloudPanel.vue",
+            ),
+          },
+          {
+            find: /^@theme-hope\/components\/blog\/TagList$/,
+            replacement: path.resolve(__dirname, "./layouts/TagCloud.vue"),
+          },
+          {
+            find: /^@theme-hope\/components\/blog\/CategoryList$/,
+            replacement: path.resolve(
+              __dirname,
+              "./layouts/CategoryCloud.vue",
             ),
           },
           // 与主题内部别名一致，供自定义布局引用主题客户端组件
@@ -99,46 +159,19 @@ export default defineUserConfig({
     },
 
     plugins: {
-      // 三类平级内容都纳入博客体系（供归档、分类、标签、时间轴使用）
+      // 博客体系收录 posts/notes；随想（thoughts/）独立成站中站：
+      // 不进首页 / 文章 / 星标 / 时间轴 / 分类 / 标签，仅出现在 /thought/ 页
       blog: {
         filter: (page) =>
-          /^(posts|notes|thoughts)\//.test(page.filePathRelative ?? ""),
+          /^(posts|notes)\//.test(page.filePathRelative ?? ""),
         excerptLength: 200,
-        // 博客 / 笔记是与「文章」平级的独立归档类型，分别生成 /blog/ 与 /note/ 列表页；
-        // /article/（文章）与 /blog/（博客）的列表 UI 由同名 Blog 布局分流实现
-        // （见 layouts/BlogLayoutWrapper.vue + client.ts），笔记等页面保持主题原生布局；
+        // 「博客」（/blog/）与「笔记」（/note/）两类独立归档已移除：
+        // posts/ 与 notes/ 统一由 /article/（文章）列表展示，其列表 UI 由同名 Blog 布局分流实现
+        // （见 layouts/BlogLayoutWrapper.vue + client.ts）；
         // 随想页为自定义布局页（见 layouts/ThoughtLayout.vue）
-        type: [
-          {
-            key: "blog",
-            path: "/blog/",
-            filter: (page: { filePathRelative?: string | null }) =>
-              Boolean(page.filePathRelative?.startsWith("posts/")),
-            frontmatter: () => ({
-              dir: { index: false },
-              index: false,
-              feed: false,
-              sitemap: false,
-              title: "博客",
-            }),
-          },
-          {
-            key: "note",
-            path: "/note/",
-            filter: (page: { filePathRelative?: string | null }) =>
-              Boolean(page.filePathRelative?.startsWith("notes/")),
-            frontmatter: () => ({
-              dir: { index: false },
-              index: false,
-              feed: false,
-              sitemap: false,
-              title: "笔记",
-            }),
-          },
-        ],
       },
       // 自动目录插件会为每个目录生成一个 Catalog 页（例如 /posts/），
-      // 博客已有 /article/ 归档页，这里关掉避免重复
+      // 站点已有 /article/ 归档页，这里关掉避免重复
       catalog: false,
       slimsearch: true,
       photoSwipe: true,

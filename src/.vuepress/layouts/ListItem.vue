@@ -46,8 +46,7 @@ const openArticle = (event: MouseEvent): void => {
       <span class="bl-date">{{ formatDate(item.date) }}</span>
       <span class="bl-dot">·</span>
       <span>{{ formatMinutes(item.minutes) }}</span>
-      <span v-if="item.kind" class="bl-kind">{{ item.kind }}</span>
-      <span class="bl-tags">
+      <span v-if="item.categories.length" class="bl-cats">
         <span
           v-for="category in item.categories"
           :key="`c-${category}`"
@@ -55,6 +54,8 @@ const openArticle = (event: MouseEvent): void => {
         >
           {{ category }}
         </span>
+      </span>
+      <span v-if="item.tags.length" class="bl-tags">
         <span v-for="tag in item.tags" :key="`t-${tag}`" class="bl-tag">
           {{ tag }}
         </span>
@@ -104,55 +105,5 @@ const openArticle = (event: MouseEvent): void => {
   line-height: 1.95;
   color: var(--vp-c-text);
   opacity: 0.78;
-}
-
-.bl-meta {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  margin-top: 0.75rem;
-  font-size: 0.82rem;
-  color: var(--vp-c-text);
-  opacity: 0.55;
-}
-
-.bl-date {
-  font-variant-numeric: tabular-nums;
-}
-
-// 内容类型徽标：描边胶囊，克制
-.bl-kind {
-  padding: 0.06rem 0.55rem;
-  border: 1px solid var(--vp-c-border);
-  border-radius: 999px;
-  font-size: 0.75rem;
-}
-
-// 分类胶囊：比标签稍重的墨蓝底
-.bl-cat {
-  padding: 0.08rem 0.6rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--vp-c-accent) 14%, transparent);
-  color: var(--vp-c-accent);
-  font-size: 0.78rem;
-  font-weight: 500;
-  opacity: 1;
-}
-
-.bl-tags {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-left: 0.35rem;
-}
-
-.bl-tag {
-  padding: 0.08rem 0.6rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--vp-c-accent) 9%, transparent);
-  color: var(--vp-c-accent);
-  font-size: 0.78rem;
-  opacity: 1;
 }
 </style>

@@ -1,28 +1,28 @@
 /**
  * 列表项共享工具：自定义 BlogList 页与被 alias 替换的主题 ArticleItem
- * 共用同一份内容类型判定与格式化逻辑，保证全站列表 1:1 一致。
+ * 共用同一份分类取值与格式化逻辑，保证全站列表 1:1 一致。
+ *
+ * 约定：文章分类只由 frontmatter `category` 决定，文件夹（posts/ notes/）
+ * 仅用于收录范围，不再参与任何分类 / 类型展示。
  */
 
-const KIND_LABELS: [RegExp, string][] = [
-  [/^\/posts\//, "博客"],
-  [/^\/notes\//, "笔记"],
-  [/^\/thoughts\//, "随想"],
-];
+/** 首页文章列表最多展示的最新条目数 */
+export const HOME_LIST_LIMIT = 10;
+
+/** 侧栏信息面板时间轴最多展示的最新条目数 */
+export const TIMELINE_LIMIT = 10;
 
 export interface ListItemData {
   path: string;
   title: string;
   date: number;
   excerpt: string;
-  kind: string;
+  /** 分类，取自 frontmatter `category` */
   categories: string[];
   tags: string[];
   minutes: number;
   sticky: boolean;
 }
-
-export const kindOf = (path: string): string =>
-  KIND_LABELS.find(([pattern]) => pattern.test(path))?.[1] ?? "";
 
 export const asArray = (value: unknown): string[] => {
   if (Array.isArray(value)) return value as string[];
