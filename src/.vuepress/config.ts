@@ -93,6 +93,16 @@ export default defineUserConfig({
               "./layouts/CategoryCloud.vue",
             ),
           },
+          // 整页时间轴（/timeline/）换成「时间长河」：一条自上而下蜿蜒的河道，
+          // 每篇是一个水滴，纸签挂在河道凸出的外侧。
+          // 侧栏信息卡里的时间轴用的是 TimelineList（另一组件），不受影响。
+          {
+            find: /^@theme-hope\/components\/blog\/TimelineItems$/,
+            replacement: path.resolve(
+              __dirname,
+              "./layouts/TimelineRiver.vue",
+            ),
+          },
           // 与主题内部别名一致，供自定义布局引用主题客户端组件
           {
             find: "@theme-hope",

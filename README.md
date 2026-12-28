@@ -58,6 +58,23 @@ Blog
 
 建议素材：横向 ≥1920px、明度偏低或主体在上三分之一，标题压在中部才有对比度。
 
+## 时间长河（/timeline/）
+
+整页时间轴不是列表，而是一条自上而下蜿蜒的河道：每篇是河道上的一点水，
+纸签（日期 + 标题）挂在河道凸出的外侧，每年是一处回水湾。
+排列沿用主题的「新 → 旧」—— **上方是此刻（最新），下方是源头（最早）**，
+往下滚就是溯流而上，水纹也朝着上端的此刻流。
+
+相关实现：`src/.vuepress/layouts/TimelineRiver.vue`，经 `config.ts` 的
+`@theme-hope/components/blog/TimelineItems` alias 顶替主题组件 ——
+侧栏信息卡里的时间轴是另一个组件（`TimelineList`），仍是原样的紧凑列表。
+
+- 河道形状只改 `TimelineRiver.vue` 顶部那组常量：`AMP` 摆幅、`ROW` 行距、
+  `YEAR_ROW` 年份留白、`SOURCE` / `MOUTH` 两端水面。
+- 几何在构建期算完（不读 DOM、无 ResizeObserver），窄屏靠 CSS 变量
+  `--cx` / `--cw` 把河道收成左侧一条水线，水滴始终严格压在河上。
+- 页面主栏为这条河放宽到 940px，见 `styles/index.scss` 的 `:has(.time-river)` 规则。
+
 ## 写一篇新文章
 
 在 `src/posts/` 下新建 `my-post.md`：

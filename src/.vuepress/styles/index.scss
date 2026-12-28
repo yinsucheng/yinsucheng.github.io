@@ -497,6 +497,11 @@ img {
   display: none;
 }
 
+// 时间长河页：河道要有横向摆幅，主栏放宽到宽内容宽度（940px，与 $wide-content-width 同值）
+.vp-page.vp-blog:has(.time-river) .vp-blog-main {
+  max-width: 940px;
+}
+
 // ============================================
 // 归档页类型 tab - 移除「博客 / 笔记」两类归档后仅剩「全部 | 星标」，
 // DOM 顺序已符合预期，不再需要 :has() 重排
