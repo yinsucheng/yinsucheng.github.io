@@ -55,8 +55,8 @@ const ROW = 78;
 const YEAR_ROW = 46;
 /** 下端水面（源头一侧）：末节点之下的留白 */
 const TAIL_PAD = 140;
-/** 上端标签的锚点：首节点再往上一小段 */
-const HEAD_Y = HEAD_PAD - 84;
+/** 上端河道的入水点：首节点再往上一小段 */
+const HEAD_Y = HEAD_PAD - 70;
 /** viewBox 宽度，横向被拉伸到画布宽度，故只是相对比例 */
 const VIEW_W = 1000;
 
@@ -131,24 +131,36 @@ const river = computed(() => {
   const headY = HEAD_Y;
   const tailY = (tail?.y ?? HEAD_PAD) + TAIL_PAD;
 
-  // 上端（此刻）从第一滴水的对侧接出纸面，下端（源头）收束回中线，
-  // 读起来才像一条有自己的河
+  // 两端标签不能按画布中线摆：河道在两端是斜着出画的，按中线摆就会飘到水外。
+  // 这里直接取河道的实际端点，标签复用与水滴相同的 --f / --ny 映射，贴在水上。
+  const entry: Point = {
+    x: VIEW_HALF - (head ? lean(head.f) : 1) * AMP_VIEW * 0.52,
+    y: headY - 24,
+  };
+  const bend: Point = tail
+    ? { x: VIEW_HALF + lean(tail.f) * AMP_VIEW * 0.24, y: tail.y + TAIL_PAD * 0.4 }
+    : { x: VIEW_HALF, y: tailY - 40 };
+  // 入海口前垫一个中线点，河道垂直收尾，「源」标签才落得住
+  const settle: Point = { x: VIEW_HALF, y: tailY - 24 };
+  const exit: Point = { x: VIEW_HALF, y: tailY };
+
   const anchors: Point[] = head
     ? [
-        { x: VIEW_HALF - lean(head.f) * AMP_VIEW * 0.52, y: headY - 24 },
+        entry,
         { x: VIEW_HALF - lean(head.f) * AMP_VIEW * 0.14, y: headY },
         ...nodes.map(({ f, y: nodeY }) => ({ x: f * VIEW_W, y: nodeY })),
-        { x: VIEW_HALF + lean(tail.f) * AMP_VIEW * 0.28, y: tail.y + TAIL_PAD * 0.58 },
-        { x: VIEW_HALF, y: tailY },
+        bend,
+        settle,
+        exit,
       ]
-    : [{ x: VIEW_HALF, y: tailY }];
+    : [bend, exit];
 
   return {
     nodes,
     d: smoothPath(anchors),
-    height: Math.round(tailY + 44),
-    headY,
-    tailY,
+    height: Math.round(exit.y + 44),
+    now: { f: entry.x / VIEW_W, y: entry.y - 14 },
+    origin: { f: exit.x / VIEW_W, y: exit.y + 22 },
     newestYear: groups[0]?.year ?? "",
     oldestYear: groups[groups.length - 1]?.year ?? "",
   };
@@ -202,7 +214,7 @@ const river = computed(() => {
         </svg>
       </div>
 
-      <span class="tr-endpoint tr-now" :style="{ '--ny': river.headY }">
+      <span class="tr-endpoint tr-now" :style="{ '--f': river.now.f, '--ny': river.now.y }">
         <i class="tr-delta" />
         此刻 · {{ river.newestYear }}
       </span>
@@ -232,7 +244,10 @@ const river = computed(() => {
         </li>
       </ol>
 
-      <span class="tr-endpoint tr-origin" :style="{ '--ny': river.tailY }">
+      <span
+        class="tr-endpoint tr-origin"
+        :style="{ '--f': river.origin.f, '--ny': river.origin.y }"
+      >
         源 · {{ river.oldestYear }}
         <i class="tr-spring" />
       </span>
@@ -556,12 +571,11 @@ const river = computed(() => {
 }
 
 // ---------- 此刻（上端）与源头（下端） ----------
+// --f / --ny 由 JS 按河道端点算出（不是画布中线），与水共用同一套映射
 .tr-endpoint {
-  --dx: calc(var(--cx) + var(--cw) * 0.5);
-
   position: absolute;
   top: calc(var(--ny) * var(--row-scale) * 1px);
-  left: var(--dx);
+  left: calc(var(--cx) + var(--cw) * var(--f));
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -572,14 +586,6 @@ const river = computed(() => {
   white-space: nowrap;
   color: var(--vp-c-text-subtle);
   transform: translate(-50%, -50%);
-}
-
-.tr-now {
-  margin-block-start: -1.6rem;
-}
-
-.tr-origin {
-  margin-block-start: 1.5rem;
 }
 
 // 源头：一圈圈漾开的水纹
@@ -686,7 +692,7 @@ const river = computed(() => {
 
   // 两端标签贴着水线起排，不再居中，避免被左边缘切掉
   .tr-endpoint {
-    left: calc(var(--dx) + 0.75rem);
+    left: calc(var(--cx) + var(--cw) * var(--f) + 0.75rem);
     font-size: 0.72rem;
     letter-spacing: 0.08em;
     transform: translate(0, -50%);
