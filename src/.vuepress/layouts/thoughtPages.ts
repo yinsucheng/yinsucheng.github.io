@@ -12,8 +12,6 @@ export interface ThoughtMeta {
   title: string;
   date: number;
   excerpt: string;
-  /** 分类，取自 frontmatter `category` */
-  categories: string[];
   tags: string[];
 }
 
@@ -55,7 +53,6 @@ export function useThoughtMeta(): ComputedRef<ThoughtMeta[]> {
           title: String(meta.title ?? ""),
           date: Number.isNaN(rawDate) ? 0 : rawDate,
           excerpt: String(meta.excerpt ?? ""),
-          categories: asArray(meta.category),
           tags: asArray(meta.tag),
         };
       }),

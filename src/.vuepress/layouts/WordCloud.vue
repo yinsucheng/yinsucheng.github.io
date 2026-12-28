@@ -3,8 +3,9 @@ import { RouteLink } from "vuepress/client";
 import type { CloudWord } from "./wordCloud.js";
 
 /**
- * 纯 DOM 词云：字号与配色档位由文章数加权（见 wordCloud.ts），
- * 词面仍是原生 RouteLink，可右键 / 新窗口打开，暗色模式随主题变量走。
+ * 纯 DOM 词云：权重由文章数加权（见 wordCloud.ts），字号区间由使用方用
+ * --word-min / --word-max 决定（侧栏信息卡与归档页顶部跨度不同），
+ * 词面保持原生 RouteLink，可右键 / 新窗口打开，暗色模式随主题变量走。
  */
 defineProps<{
   words: CloudWord[];
@@ -21,8 +22,8 @@ defineProps<{
       <RouteLink
         :to="word.path"
         class="vp-word"
-        :class="`tier-${word.tier}`"
-        :style="{ fontSize: word.fontSize }"
+        :class="[`tier-${word.tier}`, { active: word.path === activePath }]"
+        :style="{ '--word-scale': word.scale.toFixed(3) }"
         :title="`${word.name} · ${word.count} 篇文章`"
         >{{ word.name }}<span class="vp-word-count">{{ word.count }}</span></RouteLink
       >

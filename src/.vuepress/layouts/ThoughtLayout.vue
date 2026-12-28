@@ -134,15 +134,6 @@ const formatDate = (timestamp: number): string => {
 
           <div class="th-foot">
             <span class="th-date">{{ formatDate(item.date) }}</span>
-            <span v-if="item.categories.length" class="th-cats">
-              <span
-                v-for="category in item.categories"
-                :key="category"
-                class="bl-cat"
-              >
-                {{ category }}
-              </span>
-            </span>
             <span class="th-tags">
               <span v-for="tag in item.tags" :key="tag" class="bl-tag">
                 {{ tag }}
@@ -414,12 +405,6 @@ const formatDate = (timestamp: number): string => {
   font-size: 0.82rem;
   opacity: 0.5;
   font-variant-numeric: tabular-nums;
-}
-
-.th-cats {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
 }
 
 .th-tags {

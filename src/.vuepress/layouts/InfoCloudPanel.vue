@@ -1,6 +1,6 @@
 <script lang="ts" setup>
-import { provide, ref } from "vue";
-// 同 TagCloud.vue：.js 后缀用于绕开 config.ts 的 alias，拿到主题原始实现
+import { ref } from "vue";
+// 带 .js 后缀显式指向主题编译产物的原始实现
 import {
   ArticleIcon,
   CategoryIcon,
@@ -13,18 +13,14 @@ import TagsInfo from "@theme-hope/components/blog/TagsInfo.js";
 import DropTransition from "@theme-hope/components/transitions/DropTransition.js";
 import { useBlogLocale } from "@theme-hope/composables/blog/useBlogLocale.js";
 import TimelineList from "./TimelineListAdapter.vue";
-import { CLOUD_SCOPE_KEY } from "./wordCloud.js";
 
 /**
  * 接管主题的 InfoList（vp-blog-infos 信息卡），DOM 与主题保持一致以复用其样式，
  * 仅做两点调整：
- * 1. 向下 provide 词云开关，使卡内的 TagList / CategoryList 渲染为标签 / 分类词云；
- * 2. 默认面板改为「标签」，信息卡首屏直接呈现词云（移动端侧栏落到正文下方时同样如此）。
- *
- * 「时间轴」面板换成 TimelineListAdapter（只显示最新 10 条），其余面板仍是主题原组件。
+ * 1. 默认面板改为「标签」，信息卡首屏直接呈现词云（移动端侧栏落到正文下方时同样如此）；
+ *    卡内标签 / 分类为什么是词云，见 TagCloud.vue / CategoryCloud.vue。
+ * 2. 「时间轴」面板换成 TimelineListAdapter（只显示最新 10 条），其余面板仍是主题原组件。
  */
-provide(CLOUD_SCOPE_KEY, true);
-
 type InfoType = "article" | "category" | "tag" | "timeline";
 
 const blogLocale = useBlogLocale();

@@ -306,12 +306,23 @@ html[data-theme="dark"] .vp-nav-logo {
 }
 
 // ============================================
-// 信息卡词云（vp-blog-infos 内的标签 / 分类）——
-// 字号与配色档位由文章数加权（见 layouts/wordCloud.ts），
-// 词面保持原生链接，暗色模式跟随主题变量；归档页仍用上方胶囊样式
+// 词云（侧栏信息卡 vp-blog-infos + /tag/、/category/ 归档页顶部）——
+// 权重与配色档位由文章数加权（见 layouts/wordCloud.ts），词面是 --word-scale，
+// 字号区间由使用方用 --word-min / --word-max 决定（侧栏紧凑、归档页醒目）；
+// 词面保持原生链接，暗色模式跟随主题变量
 // ============================================
 
 .vp-word-cloud {
+  // 默认区间适配 300px 侧栏
+  --word-min: 0.84rem;
+  --word-max: 1.55rem;
+
+  // 主题的 .vp-article-list 用 margin-top: -(0.5rem + navbar) 上提、再用等值
+  // padding-top 补位，于是列表盒子会盖住上方词云的一整条区域。
+  // 同为静态定位时后绘制者吃掉点击，末行词就点不动了——这里把词云抬到其上。
+  position: relative;
+  z-index: 1;
+
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -327,6 +338,25 @@ html[data-theme="dark"] .vp-nav-logo {
   }
 }
 
+// 归档页顶部是页面主内容，宽度充裕，字号跨度拉开
+.vp-page.vp-blog .vp-word-cloud {
+  --word-min: 1rem;
+  --word-max: 2.2rem;
+
+  gap: 0.3rem 1.4rem;
+  margin: 0.5rem 0 1.75rem;
+  line-height: 2.4;
+}
+
+@media (width <= 719px) {
+  .vp-page.vp-blog .vp-word-cloud {
+    --word-min: 0.95rem;
+    --word-max: 1.7rem;
+
+    gap: 0.2rem 0.95rem;
+  }
+}
+
 .vp-word {
   display: inline-flex;
   align-items: flex-start;
@@ -335,6 +365,9 @@ html[data-theme="dark"] .vp-nav-logo {
   font-weight: 500;
   letter-spacing: 0.02em;
   line-height: 1.25;
+  font-size: calc(
+    var(--word-min) + (var(--word-max) - var(--word-min)) * var(--word-scale, 0)
+  );
   // 兜底色：不支持 color-mix 的浏览器仍用墨蓝
   color: var(--vp-c-accent);
   color: color-mix(in srgb, var(--vp-c-accent) 40%, var(--vp-c-text));

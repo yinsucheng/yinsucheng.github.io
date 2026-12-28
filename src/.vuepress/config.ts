@@ -22,20 +22,20 @@ export default defineUserConfig({
 
   plugins: [
     // 随想已退出 blog filter，blog 插件不再为其注入 routeMeta；
-    // 这里把 frontmatter 的 date/category/tag/excerpt 复制进 routeMeta，
-    // 供 /thought/ 页经 useRoutes() 读取（机制与 blog 注入等同）
+    // 这里把 frontmatter 的 date/tag/excerpt 复制进 routeMeta，
+    // 供 /thought/ 页经 useRoutes() 读取（机制与 blog 注入等同）。
+    // 随想不参与分类，因此不搬运 category。
     {
       name: "thought-route-meta",
       extendsPage: (page) => {
         const rel = page.filePathRelative ?? "";
         if (!rel.startsWith("thoughts/")) return;
-        const { date, category, tag, excerpt } = page.frontmatter as {
+        const { date, tag, excerpt } = page.frontmatter as {
           date?: unknown;
-          category?: unknown;
           tag?: unknown;
           excerpt?: unknown;
         };
-        Object.assign(page.routeMeta, { date, category, tag, excerpt });
+        Object.assign(page.routeMeta, { date, tag, excerpt });
       },
     },
   ],
@@ -70,10 +70,10 @@ export default defineUserConfig({
               "./layouts/ArticleListAdapter.vue",
             ),
           },
-          // 信息卡（vp-blog-infos）内的标签 / 分类改用词云：
-          // InfoList 负责下发词云开关并把默认面板设为标签，
-          // TagList / CategoryList 依据开关分流（信息卡=词云；/tag/ 与 /category/ 归档页=主题原样）。
-          // 这三个 find 只匹配主题内部「无后缀」的引用，自定义组件里带 .js 后缀的
+          // 标签 / 分类词云：主题的 TagList / CategoryList 全量替换为自定义组件，
+          // 侧栏信息卡（vp-blog-infos）与 /tag/、/category/ 归档页顶部都用它渲染词云；
+          // InfoList 一并接管，只为把信息卡默认面板设为「标签」。
+          // 这些 find 只匹配主题内部「无后缀」的引用，自定义组件里带 .js 后缀的
           // 导入仍指向主题原始实现，据此避免 alias 自引用。
           {
             find: /^@theme-hope\/components\/blog\/InfoList$/,
