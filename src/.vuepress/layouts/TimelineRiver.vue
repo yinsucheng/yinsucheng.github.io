@@ -159,8 +159,8 @@ const river = computed(() => {
     nodes,
     d: smoothPath(anchors),
     height: Math.round(exit.y + 44),
-    now: { f: entry.x / VIEW_W, y: entry.y - 14 },
-    origin: { f: exit.x / VIEW_W, y: exit.y + 22 },
+    now: { f: entry.x / VIEW_W, y: entry.y - 32 },
+    origin: { f: exit.x / VIEW_W, y: exit.y + 32 },
     newestYear: groups[0]?.year ?? "",
     oldestYear: groups[groups.length - 1]?.year ?? "",
   };
@@ -676,9 +676,8 @@ const river = computed(() => {
     --card-w: auto;
     --gap: 16px;
 
-    // ≤419px 主题不再给 blog 页留横向内边距，这里自己收一点，
-    // 免得纸签贴住屏幕边
-    padding-inline: 0.9rem;
+    // 横向留白已由全站外壳的 --shell-pad 负责（下限 1.15rem），
+    // 纸签不会贴屏幕边，这里不再自行加内边距
   }
 
   .tr-item {

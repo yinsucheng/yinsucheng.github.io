@@ -102,6 +102,147 @@ $card-shadow: var(--shadow-card);
 $card-shadow-hover: var(--shadow-card-hover);
 
 // ============================================
+// 全站宽度外壳 —— 宽度的唯一真源
+//
+// 首页 / 分类 / 标签 / 星标 / 时间轴 / 文章详情 / 随想 / 关于，全部套同一个壳：
+//   · 壳宽 --shell-w：固定上限，超宽屏只加长居中留白，内容不再各自为政；
+//   · 壳内左右留白 --shell-pad：随视口分档收窄（窄屏自动变窄，自适应），
+//     不再需要「420px 补 1rem」「719px 补 2rem」这类按断点打补丁的写法；
+//   · 详情页正文在壳内再收一列 --reading-w 守住中文行长，
+//     右侧余量正好放页内目录（TOC）。
+// 于是任意视口下，所有页的内容左边缘落在同一条竖线上。
+// 自定义布局页（ThoughtLayout / AboutLayout / BlogList）在各自 scoped 样式里
+// 引用同一组变量，宽度自动跟随。
+// ============================================
+
+:root {
+  // 外壳
+  --shell-w: 1200px;
+  --shell-inner: calc(var(--shell-w) - var(--shell-pad) * 2);
+
+  // 阅读列：≥1440（主题的 TOC 转为绝对定位挂在正文右侧）时给目录列让位
+  --toc-w: 15rem;
+  --reading-max: 860px;
+  --reading-w: var(--reading-max);
+}
+
+// 壳内左右留白：随视口分档收窄（自适应）。
+// 注意不要把 vw 写进这里——Chromium 不会在窗口改变大小时重算「含视口单位的自定义属性」，
+// 用 clamp(…, 4vw, …) 会让留白在缩放窗口后停在旧值上；改成媒体查询分档即可正常跟随。
+:root {
+  --shell-pad: 2.5rem; // ≥1000px
+}
+
+@media (width <= 999px) {
+  :root {
+    --shell-pad: 2rem;
+  }
+}
+
+@media (width <= 767px) {
+  :root {
+    --shell-pad: 1.5rem;
+  }
+}
+
+@media (width <= 479px) {
+  :root {
+    --shell-pad: 1.15rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  .theme-container.has-toc .vp-page {
+    --reading-w: min(
+      var(--reading-max),
+      calc(var(--shell-inner) - var(--toc-w) - 2rem)
+    );
+  }
+}
+
+// ---------- 主题 Blog 页（首页 / 分类 / 标签 / 星标 / 时间轴） ----------
+// 主题让 .blog-page-wrapper 铺满整个视口，只给主栏一个写死的上限，
+// 主栏宽度因此跟着窗口跑（1440 下 1050、1920 下 1200）。
+// 这里换成：壳封顶 + 壳留白，主栏吃满壳内剩余——有信息卡时自动收缩，没有时铺满。
+.vp-page .blog-page-wrapper {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--shell-w);
+  margin-inline: auto;
+  padding-inline: var(--shell-pad);
+
+  // 主栏 + 侧栏已经填满壳宽，不再需要主题那套「整体居中」
+  justify-content: flex-start;
+}
+
+.vp-page .vp-blog-main {
+  min-width: 0;
+  max-width: none;
+}
+
+// ---------- 详情页 / 普通页 ----------
+// 主题把「有目录」实现成给 .vp-page 加 16rem 右内边距，让绝对定位的 TOC 悬在
+// 内容之外，正文因此整体左偏且比列表页窄。取消这种让位，改由壳内余量承接 TOC。
+// 四段选择器是为了压过主题 .theme-container.no-sidebar.has-toc .vp-page。
+.theme-container:is(.no-sidebar, .sidebar-collapsed)
+  .vp-page:not(.vp-blog, .vp-blog-home),
+.theme-container:is(.no-sidebar, .sidebar-collapsed).has-toc
+  .vp-page:not(.vp-blog, .vp-blog-home) {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--shell-w);
+  margin-inline: auto;
+  padding-inline: var(--shell-pad);
+}
+
+// 壳内的每一段（面包屑 / 标题 / 正文 / 底部信息 / 翻页 / 目录占位 / 封面）都从主题的
+// 「内容宽度 + 2.5rem 内边距再居中」改为贴齐壳的左边缘、宽度取阅读列。
+.vp-page:not(.vp-blog, .vp-blog-home)
+  > :is(
+    .vp-breadcrumb,
+    .vp-page-title,
+    .vp-toc-placeholder,
+    [vp-content]:not(.custom),
+    .vp-page-meta,
+    .vp-page-nav,
+    .page-cover
+  ) {
+  box-sizing: border-box;
+  max-width: var(--reading-w);
+  margin-inline: 0;
+  padding-inline: 0;
+}
+
+// 目录不再需要绝对定位到内容外：留在壳内的右侧余量里（主题已给出 top 偏移）
+@media (min-width: 1440px) {
+  .vp-toc-placeholder #toc {
+    max-width: var(--toc-w);
+  }
+}
+
+// ---------- 通栏元素：导航栏与页脚 ----------
+// 这两块要保持通栏（底线 / 顶线拉满整个视口），所以不缩窄自己，
+// 而是把内容「推进」壳里：视口比壳宽时补掉多出来的一半，否则退回 --shell-pad。
+.vp-navbar {
+  padding-inline: max(
+    var(--shell-pad),
+    calc((100% - var(--shell-w)) / 2 + var(--shell-pad))
+  );
+}
+
+.theme-container .vp-footer-wrapper {
+  padding-inline: max(
+    var(--shell-pad),
+    calc((100% - var(--shell-w)) / 2 + var(--shell-pad))
+  );
+}
+
+// 404 页主题自带 --home-page-width（= 1200），只把留白并进同一把尺子
+.theme-container .vp-page.not-found {
+  padding-inline: var(--shell-pad) !important;
+}
+
+// ============================================
 // 修复：滚动无限漂移（vue-router 5 滚动恢复 + smooth）
 // 主题给 html 设置了 scroll-behavior: smooth，而 vue-router 5.7
 // 的 scrollRestoration 会在滚动后对页内 H2 锚点反复调用
@@ -530,10 +671,7 @@ img {
   display: none;
 }
 
-// 时间长河页：河道要有横向摆幅，主栏放宽到宽内容宽度（940px，与 $wide-content-width 同值）
-.vp-page.vp-blog:has(.time-river) .vp-blog-main {
-  max-width: 940px;
-}
+// 时间长河页不再有单独的宽度：主栏铺满壳，河道摆幅由 .time-river 自身按宽度自适应
 
 // ============================================
 // 归档页类型 tab - 移除「博客 / 笔记」两类归档后仅剩「全部 | 星标」，
@@ -612,6 +750,9 @@ img {
   }
 }
 
+// 主题在 ≤419px 把 .blog-page-wrapper 的左右内边距直接清零（列表文字顶到屏幕两侧），
+// 该问题已由「全站宽度外壳」一节的 --shell-pad（下限 1.15rem）统一兜住，无需另行打补丁。
+
 // ============================================
 // 首页博主信息卡（vp-blog-info）自适应：
 // ≥1024：右侧 300px sticky 侧栏（主题原样）
@@ -626,8 +767,7 @@ img {
 
   .vp-blog-home .vp-blog-main {
     flex: 1 1 100%;
-    max-width: 780px;
-    margin-inline: auto;
+    max-width: none; // 宽度上限由 .blog-page-wrapper 的壳统一给
   }
 
   .vp-page .vp-blog-info-wrapper {
@@ -636,8 +776,8 @@ img {
     order: 2;
     flex: 1 1 100%;
     width: auto;
-    max-width: 780px;
-    margin: 1.25rem auto 0;
+    max-width: none;
+    margin: 1.25rem 0 0;
   }
 
   // 信息卡（类型切换 + 默认标签词云）在移动端不再整体隐藏，

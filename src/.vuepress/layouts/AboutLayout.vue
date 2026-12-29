@@ -394,13 +394,16 @@ $serif: var(--font-serif);
 $mono: var(--font-mono);
 
 .ab-layout {
+  /* 宽度取自全站统一外壳（见 styles/index.scss）：上限 --shell-w、
+     左右留白 --shell-pad 随视口自适应，与其他页面对齐同一条边缘 */
   box-sizing: border-box;
   display: flex;
   gap: 3rem;
   width: 100%;
-  max-width: 1060px;
+  max-width: var(--shell-w);
   margin: 0 auto;
-  padding: calc(var(--navbar-height, 3.5rem) + 2.4rem) 2rem 4rem;
+  padding-block: calc(var(--navbar-height, 3.5rem) + 2.4rem) 4rem;
+  padding-inline: var(--shell-pad);
 }
 
 /* ---------------- 左侧目录 ---------------- */
@@ -907,7 +910,8 @@ html[data-theme="dark"] {
 
 @media (max-width: 1023px) {
   .ab-layout {
-    padding: calc(var(--navbar-height, 3.5rem) + 1.4rem) 1.2rem 3rem;
+    /* 左右留白继续由 --shell-pad 负责，这里只收纵向 */
+    padding-block: calc(var(--navbar-height, 3.5rem) + 1.4rem) 3rem;
   }
 
   .ab-toc {

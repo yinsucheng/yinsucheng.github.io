@@ -65,10 +65,17 @@ $vp-c-control-hover: (
 // ---------- 主题色：天青（仅明色；暗色绯红在 index.scss 覆盖变量组） ----------
 $theme-color: #3c7a8f;
 
-// ---------- 布局（窄阅读栏 + 大量留白） ----------
-$content-width: 740px;
-$wide-content-width: 940px;
-$home-page-width: 1060px;
+// ---------- 布局（数值真源在 index.scss 的「全站宽度外壳」一节） ----------
+// 主题用这三个 SCSS 变量推导出 --content-width / --wide-content-width /
+// --home-page-width，供它自己的组件（404 页、highlight 面板、TOC 占位等）取值。
+// 本站的宽度外壳已统一由 index.scss 的 --shell-w / --shell-pad / --reading-w 接管，
+// 这里只保持数值一致，避免主题组件偶尔回退到主题默认值时跳出另一套宽度：
+//   $content-width     ↔ --reading-max（详情页阅读列，守住中文行长）
+//   $home-page-width   ↔ --shell-w（全站外壳上限）
+// 改动时两处一起改。
+$content-width: 860px;
+$wide-content-width: 860px;
+$home-page-width: 1200px;
 
 // ---------- 代码块（明：浆染纸底 / 暗：血曜底） ----------
 $code-color: (

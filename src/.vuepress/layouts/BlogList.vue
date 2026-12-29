@@ -161,14 +161,17 @@ const loadMore = (): void => {
 <style lang="scss" scoped>
 .blog-list-page {
   // 主题全局无 border-box，显式声明避免 100% 宽度加 padding 溢出引发滚动条抖动
+  // 宽度取自全站统一外壳（见 styles/index.scss）：与首页 / 分类 / 标签列表同宽同留白，
+  // --shell-pad 随视口分档收窄，不再另设窄屏断点
   box-sizing: border-box;
   width: 100%;
-  max-width: 1200px;
+  max-width: var(--shell-w);
   margin: 0 auto;
-  padding: calc(var(--navbar-height, 3.5rem) + 2.2rem) 2rem 3rem;
+  padding-block: calc(var(--navbar-height, 3.5rem) + 2.2rem) 3rem;
+  padding-inline: var(--shell-pad);
 
   @media (max-width: 719px) {
-    padding: calc(var(--navbar-height, 3.5rem) + 1.2rem) 1.1rem 2rem;
+    padding-block: calc(var(--navbar-height, 3.5rem) + 1.2rem) 2rem;
   }
 }
 

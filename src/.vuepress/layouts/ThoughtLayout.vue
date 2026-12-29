@@ -156,14 +156,17 @@ const formatDate = (timestamp: number): string => {
   // （margin auto 会禁用 stretch，宽度必须由 width 显式给出，否则退化为 fit-content）
   // 主题全局未设 border-box，必须显式声明：否则 100% 宽度会再加 padding 横向溢出，
   // 窄窗口下触发横向滚动条，并连带纵向滚动条反复抖动
+  // 宽度不写死：上限与左右留白都取自全站统一外壳变量（见 styles/index.scss），
+  // --shell-pad 随视口分档收窄，本页边缘因此与首页 / 列表 / 详情页始终对齐
   box-sizing: border-box;
   width: 100%;
-  max-width: 1200px;
+  max-width: var(--shell-w);
   margin: 0 auto;
-  padding: calc(var(--navbar-height, 3.5rem) + 2.2rem) 2rem 3rem;
+  padding-block: calc(var(--navbar-height, 3.5rem) + 2.2rem) 3rem;
+  padding-inline: var(--shell-pad);
 
   @media (max-width: 719px) {
-    padding: calc(var(--navbar-height, 3.5rem) + 1.2rem) 1.1rem 2rem;
+    padding-block: calc(var(--navbar-height, 3.5rem) + 1.2rem) 2rem;
   }
 }
 
