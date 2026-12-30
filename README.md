@@ -75,6 +75,18 @@ Blog
   `--cx` / `--cw` 把河道收成左侧一条水线，水滴始终严格压在河上。
 - 页面主栏为这条河放宽到 940px，见 `styles/index.scss` 的 `:has(.time-river)` 规则。
 
+## 列表页分页（/article/ 与 /thought/）
+
+两个列表页都是分页展示，不再往下堆：文章每页 8 篇（`BlogList.vue` 的 `PAGE_SIZE`），
+随想每页 9 条（`ThoughtLayout.vue` 的 `PAGE_SIZE`，正好是三列瀑布流三行）。
+分页控件直接复用主题原生的 `Pagination`，所以和分类页 / 标签页长得一样；
+当前页同步进地址栏（`?page=2`，可分享、刷新不丢），换标签 / 改关键词 / 换排序会自动回到第 1 页。
+
+相关实现：`src/.vuepress/layouts/usePagination.ts`（两个页面共用的分页逻辑：
+当前页、`?page=` 同步、翻页后回滚列表上沿、筛选后回第一页），
+分页组件是 `@theme-hope/components/blog/Pagination.js`。
+改每页条数只动各布局里的 `PAGE_SIZE`，别在布局里另写一套分页。
+
 ## 写一篇新文章
 
 在 `src/posts/` 下新建 `my-post.md`：

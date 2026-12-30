@@ -451,14 +451,18 @@ html[data-theme="dark"] .vp-nav-logo {
 // ============================================
 // 词云（侧栏信息卡 vp-blog-infos + /tag/、/category/ 归档页顶部）——
 // 权重与配色档位由文章数加权（见 layouts/wordCloud.ts），词面是 --word-scale，
-// 字号区间由使用方用 --word-min / --word-max 决定（侧栏紧凑、归档页醒目）；
+// 字号区间由使用方用 --word-min / --word-max 决定（侧栏紧凑、归档页醒目），
+// 但一律受 --word-cap 封顶：词再热也不越过 22px，避免大词压垮整片排布；
 // 词面保持原生链接，暗色模式跟随主题变量
 // ============================================
 
 .vp-word-cloud {
+  // 词面字号上限（归档页 / 侧栏 / 移动端都走这一把尺子）
+  --word-cap: 22px;
+
   // 默认区间适配 300px 侧栏
   --word-min: 0.84rem;
-  --word-max: 1.55rem;
+  --word-max: min(var(--word-cap), 1.55rem);
 
   // 主题的 .vp-article-list 用 margin-top: -(0.5rem + navbar) 上提、再用等值
   // padding-top 补位，于是列表盒子会盖住上方词云的一整条区域。
@@ -481,10 +485,10 @@ html[data-theme="dark"] .vp-nav-logo {
   }
 }
 
-// 归档页顶部是页面主内容，宽度充裕，字号跨度拉开
+// 归档页顶部是页面主内容，宽度充裕，字号跨度拉开（上限同样 22px）
 .vp-page.vp-blog .vp-word-cloud {
   --word-min: 1rem;
-  --word-max: 2.2rem;
+  --word-max: min(var(--word-cap), 2.2rem);
 
   gap: 0.3rem 1.4rem;
   margin: 0.5rem 0 1.75rem;
@@ -494,7 +498,7 @@ html[data-theme="dark"] .vp-nav-logo {
 @media (width <= 719px) {
   .vp-page.vp-blog .vp-word-cloud {
     --word-min: 0.95rem;
-    --word-max: 1.7rem;
+    --word-max: min(var(--word-cap), 1.7rem);
 
     gap: 0.2rem 0.95rem;
   }

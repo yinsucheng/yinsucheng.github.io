@@ -2,7 +2,11 @@
 import { computed, ref } from "vue";
 import { RouteLink } from "vuepress/client";
 import { Layout as ParentLayout } from "@theme-hope/layouts/base/index.js";
+// 主题的分页组件（带 `.js` 后缀直取原实现，与 ArticleListAdapter 同一写法）：
+// 分页外观与分类 / 标签页完全一致
+import Pagination from "@theme-hope/components/blog/Pagination.js";
 import { providePageContext } from "./pageContext.js";
+import { usePagination } from "./usePagination.js";
 import { useThoughtMeta, type ThoughtMeta as ThoughtItem } from "./thoughtPages.js";
 
 providePageContext();
@@ -11,6 +15,9 @@ providePageContext();
 const allThoughts = useThoughtMeta();
 
 const ALL = "全部";
+
+// 每页 9 条 = 瀑布流三列各三行，末页不满也不会出现某列明显空一截
+const PAGE_SIZE = 9;
 
 // 标签按使用频次排序
 const tags = computed<string[]>(() => {
@@ -49,6 +56,16 @@ const filtered = computed<ThoughtItem[]>(() => {
     );
 });
 
+// 列表上沿（meta 行），翻页后滚到这里
+const listTop = ref<HTMLElement | null>(null);
+
+const { currentPage, totalPages, pagedItems: paged, goToPage, resetPage } =
+  usePagination<ThoughtItem>({
+    items: filtered,
+    perPage: PAGE_SIZE,
+    anchor: () => listTop.value,
+  });
+
 const formatDate = (timestamp: number): string => {
   if (!timestamp) return "";
   const date = new Date(timestamp);
@@ -81,13 +98,14 @@ const formatDate = (timestamp: number): string => {
           type="search"
           placeholder="搜索随想里的某个词……"
           aria-label="搜索随想"
+          @input="resetPage"
         />
         <button
           v-if="query"
           class="th-clear"
           type="button"
           aria-label="清空搜索"
-          @click="query = ''"
+          @click="query = ''; resetPage()"
         >
           ×
         </button>
@@ -101,7 +119,7 @@ const formatDate = (timestamp: number): string => {
             class="th-chip"
             :class="{ active: activeTag === tag }"
             type="button"
-            @click="activeTag = tag"
+            @click="activeTag = tag; resetPage()"
           >
             {{ tag }}
           </button>
@@ -110,7 +128,7 @@ const formatDate = (timestamp: number): string => {
         <button
           class="th-sort"
           type="button"
-          @click="newestFirst = !newestFirst"
+          @click="newestFirst = !newestFirst; resetPage()"
         >
           <svg class="th-icon" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M7 4v16m0 0-3-3m3 3 3-3M17 20V4m0 0-3 3m3-3 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
@@ -119,13 +137,13 @@ const formatDate = (timestamp: number): string => {
         </button>
       </div>
 
-      <div class="th-meta">
-        <span>筛出 {{ filtered.length }} 条</span>
+      <div ref="listTop" class="th-meta">
+        <span>筛出 {{ filtered.length }} 条<template v-if="totalPages > 1"> · 第 {{ currentPage }} / {{ totalPages }} 页</template></span>
         <span>{{ activeTag === ALL ? "全部标签" : `标签：${activeTag}` }}</span>
       </div>
 
       <div class="th-grid">
-        <article v-for="item in filtered" :key="item.path" class="th-card">
+        <article v-for="item in paged" :key="item.path" class="th-card">
           <RouteLink :to="item.path" class="th-body">
             <div class="th-quote">&ldquo;</div>
             <h2 class="th-title">{{ item.title }}</h2>
@@ -146,6 +164,15 @@ const formatDate = (timestamp: number): string => {
       <p v-if="filtered.length === 0" class="th-empty">
         没有符合条件的随想
       </p>
+
+      <Pagination
+        v-else-if="totalPages > 1"
+        class="th-pager"
+        :current="currentPage"
+        :per-page="PAGE_SIZE"
+        :total="filtered.length"
+        @update-current-page="goToPage"
+      />
     </div>
   </ParentLayout>
 </template>
@@ -421,5 +448,10 @@ const formatDate = (timestamp: number): string => {
   padding: 3rem 0;
   text-align: center;
   opacity: 0.5;
+}
+
+// 分页沿用主题原生 Pagination（与分类 / 标签页同款），这里只调它在卡片流下方的间距
+.th-pager {
+  margin: 0.5rem 0 0;
 }
 </style>

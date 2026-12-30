@@ -2,9 +2,13 @@
 import { computed, ref } from "vue";
 import { resolveRoute } from "vuepress/client";
 import { Layout as ParentLayout } from "@theme-hope/layouts/base/index.js";
+// 主题的分页组件（带 `.js` 后缀直取原实现，与 ArticleListAdapter 同一写法）：
+// 分页外观与分类 / 标签页完全一致
+import Pagination from "@theme-hope/components/blog/Pagination.js";
 import { providePageContext } from "./pageContext.js";
 import ListItem from "./ListItem.vue";
 import { type ListItemData as BlogItem } from "./listItemUtils.js";
+import { usePagination } from "./usePagination.js";
 // @ts-expect-error blog 插件的临时虚拟模块，SSR 与 CSR 均可用
 import { store } from "@temp/blog/store";
 
@@ -60,7 +64,9 @@ const tags = computed<string[]>(() => {
 
 const activeTag = ref(ALL);
 const query = ref("");
-const visibleCount = ref(PAGE_SIZE);
+
+// 列表上沿（meta 行），翻页后滚到这里
+const listTop = ref<HTMLElement | null>(null);
 
 const filtered = computed<BlogItem[]>(() => {
   const keyword = query.value.trim().toLowerCase();
@@ -80,16 +86,12 @@ const filtered = computed<BlogItem[]>(() => {
   });
 });
 
-const visible = computed(() => filtered.value.slice(0, visibleCount.value));
-const remaining = computed(() => filtered.value.length - visible.value.length);
-
-const resetPaging = (): void => {
-  visibleCount.value = PAGE_SIZE;
-};
-
-const loadMore = (): void => {
-  visibleCount.value += PAGE_SIZE;
-};
+const { currentPage, totalPages, pagedItems, goToPage, resetPage } =
+  usePagination<BlogItem>({
+    items: filtered,
+    perPage: PAGE_SIZE,
+    anchor: () => listTop.value,
+  });
 </script>
 
 <template>
@@ -106,14 +108,14 @@ const loadMore = (): void => {
           type="search"
           placeholder="搜索文章或标签……"
           aria-label="搜索文章"
-          @input="resetPaging"
+          @input="resetPage"
         />
         <button
           v-if="query"
           class="bl-clear"
           type="button"
           aria-label="清空搜索"
-          @click="query = ''; resetPaging()"
+          @click="query = ''; resetPage()"
         >
           ×
         </button>
@@ -126,13 +128,13 @@ const loadMore = (): void => {
           class="bl-chip"
           :class="{ active: activeTag === tag }"
           type="button"
-          @click="activeTag = tag; resetPaging()"
+          @click="activeTag = tag; resetPage()"
         >
           {{ tag }}
         </button>
       </div>
 
-      <div class="bl-count">
+      <div ref="listTop" class="bl-count">
         <span>
           共 {{ filtered.length }} 篇文章<template v-if="activeTag !== ALL"> · 标签「{{ activeTag }}」</template>
         </span>
@@ -140,7 +142,7 @@ const loadMore = (): void => {
       </div>
 
       <div class="bl-list">
-        <ListItem v-for="item in visible" :key="item.path" :item="item" />
+        <ListItem v-for="item in pagedItems" :key="item.path" :item="item" />
       </div>
 
       <div v-if="filtered.length === 0" class="bl-empty">
@@ -148,11 +150,16 @@ const loadMore = (): void => {
         <p class="bl-empty-sub">换个关键词，或者切回「全部」看看</p>
       </div>
 
-      <div v-else-if="remaining > 0" class="bl-more">
-        <button class="bl-more-btn" type="button" @click="loadMore">
-          展开更多
-        </button>
-        <span class="bl-more-hint">还有 {{ remaining }} 篇</span>
+      <div v-else-if="totalPages > 1" class="bl-pager">
+        <Pagination
+          :current="currentPage"
+          :per-page="PAGE_SIZE"
+          :total="filtered.length"
+          @update-current-page="goToPage"
+        />
+        <p class="bl-pager-hint">
+          第 {{ currentPage }} / {{ totalPages }} 页 · 每页 {{ PAGE_SIZE }} 篇
+        </p>
       </div>
     </div>
   </ParentLayout>
@@ -293,31 +300,14 @@ const loadMore = (): void => {
   opacity: 0.45;
 }
 
-// 展开更多
-.bl-more {
-  padding: 1.8rem 0 0;
+// 分页：组件用主题原生 Pagination（与分类 / 标签页同款），这里只补一行页码说明
+.bl-pager {
+  padding: 0.6rem 0 0;
   text-align: center;
 }
 
-.bl-more-btn {
-  padding: 0.55rem 1.8rem;
-  border: 1px solid var(--vp-c-border);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--vp-c-text);
-  font-size: 0.88rem;
-  cursor: pointer;
-  transition: all 0.25s ease;
-
-  &:hover {
-    border-color: var(--vp-c-accent);
-    color: var(--vp-c-accent);
-  }
-}
-
-.bl-more-hint {
-  display: block;
-  margin-top: 0.7rem;
+.bl-pager-hint {
+  margin: 0;
   font-size: 0.8rem;
   opacity: 0.45;
 }
