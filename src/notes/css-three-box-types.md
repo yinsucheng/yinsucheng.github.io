@@ -4,7 +4,6 @@ date: 2026-12-29
 category: 前端
 tag:
   - CSS
-  - 原子笔记
 excerpt: inline 同行排布但 width/height 与上下 margin 无效、上下 padding 不撑开行盒；inline-block 兼有同行排布和完整的盒尺寸控制，代价是基线缝隙与空白间隙。
 ---
 

@@ -4,7 +4,6 @@ date: 2026-12-29
 category: 前端
 tag:
   - CSS
-  - 原子笔记
 excerpt: 按「行内 / 块级 / 任意元素 / 绝对定位定尺寸与不定尺寸 / Flex 单项」分类选居中方案；Flex 用 align-items + justify-content，Grid 一行 place-items 即可。
 ---
 

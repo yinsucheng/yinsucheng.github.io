@@ -5,7 +5,6 @@ category: 前端
 tag:
   - CSS
   - Grid
-  - 原子笔记
 excerpt: 区别只在一件事：列数不够时，auto-fill 会保留空的 grid track，auto-fit 会折叠它们。
 ---
 

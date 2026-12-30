@@ -4,7 +4,6 @@ date: 2026-12-29
 category: 前端
 tag:
   - CSS
-  - 原子笔记
 excerpt: 七条可以直接抄进项目的 CSS 配方：border-box、flow-root 清浮动、Flex 圣杯三栏、auto-fit 卡片网格、Flex 文本省略、居中三连与 16:9 视频容器。
 ---
 

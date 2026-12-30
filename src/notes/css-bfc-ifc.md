@@ -4,7 +4,6 @@ date: 2026-12-29
 category: 前端
 tag:
   - CSS
-  - 原子笔记
 excerpt: 常规流（normal flow）只有 BFC 与 IFC 两种格式化上下文：BFC 决定块级盒的垂直堆叠、margin 合并与浮动隔离，IFC 决定行盒、基线对齐与文字环绕浮动。
 ---
 
