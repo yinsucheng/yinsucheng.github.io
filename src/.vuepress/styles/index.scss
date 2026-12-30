@@ -243,12 +243,14 @@ $card-shadow-hover: var(--shadow-card-hover);
 }
 
 // ============================================
-// 修复：滚动无限漂移（vue-router 5 滚动恢复 + smooth）
-// 主题给 html 设置了 scroll-behavior: smooth，而 vue-router 5.7
-// 的 scrollRestoration 会在滚动后对页内 H2 锚点反复调用
-// scrollIntoView()，两者叠加导致页面被持续"吸回"锚点位置，
-// 表现为无限滚动/抖动。关闭 html 平滑滚动即可根治
-// （代价：锚点跳转为瞬时定位，符合本站克制的风格取向）。
+// 正文滚动弹跳（滚动被反复拽到小节标题）的成因与处置
+//
+// 起因不是 CSS：active-header-links 把「当前小节」的锚点 router.replace 进 URL，
+// vuepress/client watch(route.fullPath) 触发 vue-router 5 的滚动恢复，没有存档位置
+// 时它直接 scrollIntoView(该标题) —— 用户正在滚的途中被整页拽走，并反复循环。
+// 真正的拦截在 client.ts 的 enhance() 里（只放行「直达链接」与「用户点击锚点」）。
+//
+// 这里保留关闭平滑滚动：锚点定位是瞬时完成的，避免 smooth 动画与滚动恢复互相追。
 // ============================================
 
 html {
