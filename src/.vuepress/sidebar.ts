@@ -1,14 +1,18 @@
 import type { SidebarOptions } from "vuepress-theme-hope";
 
 /**
- * 博客默认不显示侧边栏，让文章页面保持干净的阅读体验。
+ * 只给「原子笔记」开左侧结构侧栏。
  *
- * 如果希望文章页左侧出现目录，可改成：
+ * 文章页（posts/）继续不显示侧边栏，保持干净的阅读体验；
+ * notes/ 是一条条互相引用的原子笔记，左侧那棵按目录生成的树
+ * 相当于 Obsidian 的文件列表：从这里能顺手跳到同类的另一张卡片，
+ * 而不是只能靠底部的双链面板。
  *
- * ```ts
- * export const sidebar: SidebarOptions = {
- *   "/posts/": "structure",
- * };
- * ```
+ * `"/": false` 是兜底项，不是随便写的：主题按「前缀由长到短」匹配，
+ * 匹配不到就 console.warn「xxx is missing it's sidebar config.」，
+ * 构建日志会被三十多行噪音淹没。给它一条空的兜底，其余页面依旧不出侧栏。
  */
-export const sidebar: SidebarOptions = false;
+export const sidebar: SidebarOptions = {
+  "/notes/": "structure",
+  "/": false,
+};

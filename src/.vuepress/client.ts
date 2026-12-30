@@ -1,6 +1,8 @@
 import { defineClientConfig } from "vuepress/client";
 import AboutLayout from "./layouts/AboutLayout.vue";
 import BlogLayoutWrapper from "./layouts/BlogLayoutWrapper.vue";
+import DashboardLayout from "./layouts/DashboardLayout.vue";
+import GraphLayout from "./layouts/GraphLayout.vue";
 import LayoutWrapper from "./layouts/LayoutWrapper.vue";
 import ThoughtLayout from "./layouts/ThoughtLayout.vue";
 
@@ -43,6 +45,10 @@ export default defineClientConfig({
     Blog: BlogLayoutWrapper,
     About: AboutLayout,
     Thought: ThoughtLayout,
+    // 关系图 / 仪表盘：数据来自 routeMeta（见 plugins/linkGraph.ts），
+    // 都是「自定义布局 + 一个 README 壳页」，与随想页同一套路
+    Graph: GraphLayout,
+    Dashboard: DashboardLayout,
   },
 
   enhance({ router }) {

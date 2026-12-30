@@ -7,6 +7,16 @@ src/.vuepress/public/assets/
 .DS_Store
 Thumbs.db
 
+# Obsidian：.obsidian 里的配置（链接格式、附件目录、模板/日记指向）是要共享的，
+# 只有界面状态因人而异，单独忽略
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+
+# 聊天工具粘贴进来的临时素材：只在本地用。
+# 要发布进站点的图请放 src/.vuepress/public/img/<文章slug>/，
+# 那里不忽略，否则本地看得到、线上一个都看不到（Obsidian 附件目录已指过去）。
+attachments/
+
 .chatdev
-attachments
 .workbuddy

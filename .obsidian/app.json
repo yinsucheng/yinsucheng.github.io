@@ -1,0 +1,21 @@
+{
+  "alwaysUpdateLinks": true,
+  "newLinkFormat": "relative",
+  "useMarkdownLinks": true,
+  "attachmentFolderPath": "src/.vuepress/public/img",
+  "useLesserThanHtmlLinks": false,
+  "showUnsupportedFiles": false,
+  "promptDelete": false,
+  "trashOption": "local",
+  "userIgnoreFilters": [
+    "node_modules/",
+    "src/.vuepress/",
+    "attachments/",
+    "scripts/"
+  ],
+  "strictLineBreaks": false,
+  "readableLineLength": false,
+  "defaultViewMode": "source",
+  "livePreview": true,
+  "automaticLatexPreamble": false
+}

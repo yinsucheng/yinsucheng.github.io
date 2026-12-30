@@ -1,0 +1,40 @@
+name: Check Blog
+
+# 部署只在 push main 时跑（deploy.yml），这里补上「合并之前先跑一遍」：
+# 断链、Obsidian 式 wikilink、标签撞名会让 vault:check 直接失败，
+# 构建本身失败也在这里暴露，而不是等部署日志。
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          # 主题「更新时间」依赖 git 历史，与 deploy.yml 保持一致
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Vault health check
+        run: npm run vault:check
+
+      - name: Build site
+        run: npm run build
