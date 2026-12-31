@@ -1,5 +1,7 @@
 import type { NavbarOptions } from "vuepress-theme-hope";
 
+import { atomUrl } from "./site.js";
+
 export const navbar: NavbarOptions = [
   { text: "首页", link: "/" },
   { text: "文章", link: "/article/" },
@@ -9,9 +11,6 @@ export const navbar: NavbarOptions = [
   { text: "标签", link: "/tag/" },
   { text: "时间轴", link: "/timeline/" },
   { text: "关于", link: "/about/" },
-  {
-    text: "RSS",
-    icon: "rss",
-    link: "/atom.xml",
-  },
+  // 必须是完整 URL：写成 /atom.xml 会被 vuepress 当作站内页面补成 .html（见 site.ts）
+  { text: "RSS", icon: "rss", link: atomUrl },
 ];
