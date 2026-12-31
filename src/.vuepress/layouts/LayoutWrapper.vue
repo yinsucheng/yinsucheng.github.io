@@ -1,6 +1,8 @@
 <script lang="ts" setup>
+import { useSlots } from "vue";
 import { Layout as ThemeLayout } from "@theme-hope/layouts/base/index.js";
 import { providePageContext } from "./pageContext.js";
+import RelatedPages from "./RelatedPages.vue";
 
 /**
  * 同名覆盖主题注册的 Layout（见 client.ts）。
@@ -16,8 +18,20 @@ import { providePageContext } from "./pageContext.js";
  * base Layout 本体不带，与 AboutLayout 等自定义布局一样自行 provide。
  */
 providePageContext();
+
+const slots = useSlots();
 </script>
 
 <template>
-  <ThemeLayout />
+  <ThemeLayout>
+    <!-- 透传使用此 Layout 的父组件插槽（如 pageBottom → RelatedPages） -->
+    <template v-for="(_unused, name) in slots" :key="name" #[name]>
+      <slot :name="name" />
+    </template>
+    <!-- 注入相关笔记到 pageBottom -->
+    <template #pageBottom>
+      <slot name="pageBottom" />
+      <RelatedPages />
+    </template>
+  </ThemeLayout>
 </template>

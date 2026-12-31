@@ -20,3 +20,6 @@ attachments/
 
 .chatdev
 .workbuddy
+
+# 本地构建校验产物（npm run build 后手工验证用），不进版本库
+.build-check/

@@ -43,7 +43,9 @@ export function useThoughtMeta(): ComputedRef<ThoughtMeta[]> {
     normalizeRoutes(routes.value)
       .filter(
         (route) =>
-          route.path.startsWith("/thoughts/") && typeof route.meta?.title === "string",
+          route.path.startsWith("/thoughts/") &&
+          typeof route.meta?.title === "string" &&
+          route.meta?.draft !== true,
       )
       .map((route) => {
         const meta = route.meta ?? {};
